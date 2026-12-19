@@ -35,7 +35,7 @@ class IacAndContainerAlertsTest(unittest.TestCase):
                 self.assertTrue(stanza["search"].strip())
                 self.assertEqual(stanza.get("action.zammad", defaults["action.zammad"]), "1")
                 self.assertNotEqual(stanza.get("action.zammad"), "0")
-                self.assertEqual(stanza["action.zammad.param.priority"], "4 critical")
+                self.assertEqual(stanza["action.zammad.param.priority"], "2 normal")
 
     def test_container_error_search_uses_the_shared_threshold_and_entity_fields(self):
         body = self.saved["app_container_error_spike"]["search"]
@@ -49,14 +49,15 @@ class IacAndContainerAlertsTest(unittest.TestCase):
         self.assertIn("stats count AS count by host, container", body)
         self.assertIn("table host, container, count", body)
 
-    def test_both_searches_use_critical_five_minute_per_result_alerts(self):
+    def test_both_searches_use_alert_five_minute_per_result_alerts(self):
         for name in SEARCH_NAMES:
             with self.subTest(search=name):
                 stanza = self.saved[name]
                 self.assertEqual(stanza["dispatch.earliest_time"], "-15m")
                 self.assertEqual(stanza["cron_schedule"], "*/5 * * * *")
                 self.assertEqual(stanza["disabled"], "0")
-                self.assertEqual(stanza["alert.severity"], "5")
+                self.assertEqual(stanza["alert.severity"], "4")
+                self.assertIn(f'`homelab_s2("{name}","alert",', stanza["search"])
                 self.assertEqual(stanza["alert.suppress"], "1")
                 self.assertEqual(stanza["alert.suppress.period"], "24h")
                 self.assertEqual(stanza["alert.digest_mode"], "0")
