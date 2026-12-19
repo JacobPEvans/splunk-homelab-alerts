@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.31.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.30.0...v0.31.0) (2026-12-19)
+
+
+### Features
+
+* emit alert hub fields from every search and page only for actionable alerts ([#89](https://github.com/JacobPEvans/splunk-homelab-alerts/issues/89)) ([b291f19](https://github.com/JacobPEvans/splunk-homelab-alerts/commit/b291f19f07fb13de05114dcb51b7bfddc9ca9edd))
+
 ## [0.30.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.29.0...v0.30.0) (2026-12-19)
 
 
