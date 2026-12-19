@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.31.1](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.31.0...v0.31.1) (2026-12-19)
+
+
+### Bug Fixes
+
+* keep alert result fields when adding hub fields ([#91](https://github.com/JacobPEvans/splunk-homelab-alerts/issues/91)) ([0ba6e7d](https://github.com/JacobPEvans/splunk-homelab-alerts/commit/0ba6e7d4c379aadaa0189cf2d9d8d270f26ec3d8))
+
 ## [0.31.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.30.0...v0.31.0) (2026-12-19)
 
 
