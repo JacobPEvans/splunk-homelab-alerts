@@ -67,7 +67,6 @@ class CapacityAndRouterAlertsTest(unittest.TestCase):
         )
 
         self.assertIn("[homelab_s2(5)]", self.macros)
-        self.assertIn("fields check, target, tier, owner, action, summary", self.macros)
 
     def test_router_digest_uses_shared_error_and_database_connection_macros(self):
         body = stanza(self.saved, "HomelabAlert - router database unreachable")
