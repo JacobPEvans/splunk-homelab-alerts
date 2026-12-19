@@ -23,8 +23,51 @@ class CapacityAndRouterAlertsTest(unittest.TestCase):
         self.assertIn("latest(node_filesystem_avail_bytes) as available", body)
         self.assertIn("latest(node_filesystem_size_bytes) as total", body)
         self.assertIn('mountpoint="/srv/object-storage"', body)
+        self.assertIn("fstype!=overlay", body)
         self.assertIn("where used_pct >= `homelab_object_store_fill_threshold_pct`", body)
         self.assertIn("alert.suppress.fields = host,mountpoint", body)
+
+    def test_object_store_fill_ratio_uses_the_filesystem_byte_values(self):
+        total_bytes = 2.2 * 10**12
+        used_bytes = 1.0 * 10**12
+        available_bytes = total_bytes - used_bytes
+        used_pct = round((1 - available_bytes / total_bytes) * 100, 1)
+
+        body = stanza(self.saved, "HomelabAlert - object store volume fill")
+        self.assertIn("round((1-available/total)*100,1)", body)
+        self.assertAlmostEqual(used_pct, 45.5)
+
+    def test_alert_searches_end_with_the_shared_s2_macro(self):
+        alert_stanzas = [
+            body
+            for body in re.split(r"(?m)(?=^\[)", self.saved)
+            if re.search(r"(?m)^search = ", body)
+            and re.search(r"(?m)^alert\.severity = ", body)
+        ]
+        self.assertTrue(alert_stanzas)
+
+        for body in alert_stanzas:
+            search_lines = []
+            in_search = False
+            for line in body.splitlines():
+                if line.startswith("search = "):
+                    in_search = True
+                    search_lines.append(line)
+                elif in_search and line[:1].isspace():
+                    search_lines.append(line)
+                elif in_search:
+                    break
+
+            with self.subTest(stanza=body.splitlines()[0]):
+                self.assertTrue(search_lines)
+                self.assertRegex(search_lines[-1], r"\| `homelab_s2\(.*\)`$")
+
+        self.assertTrue(
+            any(body.startswith("[HomelabAlert - ") for body in alert_stanzas)
+        )
+
+        self.assertIn("[homelab_s2(5)]", self.macros)
+        self.assertIn("fields check, target, tier, owner, action, summary", self.macros)
 
     def test_router_digest_uses_shared_error_and_database_connection_macros(self):
         body = stanza(self.saved, "HomelabAlert - router database unreachable")
