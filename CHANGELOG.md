@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.30.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.29.0...v0.30.0) (2026-12-19)
+
+
+### Features
+
+* **alerts:** add container and IaC failure searches ([#86](https://github.com/JacobPEvans/splunk-homelab-alerts/issues/86)) ([951b28c](https://github.com/JacobPEvans/splunk-homelab-alerts/commit/951b28c85f3786d07f60eeb63a42bc973655b85f))
+
 ## [0.29.0](https://github.com/dryvist/splunk-homelab-alerts/compare/v0.28.0...v0.29.0) (2026-11-22)
 
 
