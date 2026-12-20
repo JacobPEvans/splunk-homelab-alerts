@@ -1,5 +1,126 @@
 # Changelog
 
+## [0.31.1](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.31.0...v0.31.1) (2026-12-19)
+
+
+### Bug Fixes
+
+* keep alert result fields when adding hub fields ([#91](https://github.com/JacobPEvans/splunk-homelab-alerts/issues/91)) ([0ba6e7d](https://github.com/JacobPEvans/splunk-homelab-alerts/commit/0ba6e7d4c379aadaa0189cf2d9d8d270f26ec3d8))
+
+## [0.31.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.30.0...v0.31.0) (2026-12-19)
+
+
+### Features
+
+* emit alert hub fields from every search and page only for actionable alerts ([#89](https://github.com/JacobPEvans/splunk-homelab-alerts/issues/89)) ([b291f19](https://github.com/JacobPEvans/splunk-homelab-alerts/commit/b291f19f07fb13de05114dcb51b7bfddc9ca9edd))
+
+## [0.30.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.29.0...v0.30.0) (2026-12-19)
+
+
+### Features
+
+* **alerts:** add container and IaC failure searches ([#86](https://github.com/JacobPEvans/splunk-homelab-alerts/issues/86)) ([951b28c](https://github.com/JacobPEvans/splunk-homelab-alerts/commit/951b28c85f3786d07f60eeb63a42bc973655b85f))
+
+## [0.29.0](https://github.com/dryvist/splunk-homelab-alerts/compare/v0.28.0...v0.29.0) (2026-11-22)
+
+
+### Features
+
+* **alerts:** alert when Mac memory use stays above threshold ([#83](https://github.com/dryvist/splunk-homelab-alerts/issues/83)) ([3333138](https://github.com/dryvist/splunk-homelab-alerts/commit/3333138792e9787b5e8f9cb6f4d0e36773937f60))
+
+## [0.28.0](https://github.com/dryvist/splunk-homelab-alerts/compare/v0.27.0...v0.28.0) (2026-11-22)
+
+
+### Features
+
+* **alerts:** alert when agent delegation routing fails ([#81](https://github.com/dryvist/splunk-homelab-alerts/issues/81)) ([76f36bb](https://github.com/dryvist/splunk-homelab-alerts/commit/76f36bbc41864a22b38155e76f1d8e275e856c4a))
+
+## [0.27.0](https://github.com/dryvist/splunk-homelab-alerts/compare/v0.26.0...v0.27.0) (2026-11-21)
+
+
+### Features
+
+* **alerts:** alert when a GitHub runner's OpenBao login fails ([#79](https://github.com/dryvist/splunk-homelab-alerts/issues/79)) ([db348c4](https://github.com/dryvist/splunk-homelab-alerts/commit/db348c4b24874588f9e0812daf5e407f1b0664c2))
+
+## [0.26.0](https://github.com/dryvist/splunk-homelab-alerts/compare/v0.25.0...v0.26.0) (2026-11-09)
+
+
+### Features
+
+* **agent:** opencode-local run j-474823be64861dda ([b5a2f36](https://github.com/dryvist/splunk-homelab-alerts/commit/b5a2f36a88f1b671daff968c9024f7ab75d77a62))
+* **hermes:** add the cron delivered-run rate search ([#73](https://github.com/dryvist/splunk-homelab-alerts/issues/73)) ([b5a2f36](https://github.com/dryvist/splunk-homelab-alerts/commit/b5a2f36a88f1b671daff968c9024f7ab75d77a62))
+
+## [0.25.0](https://github.com/dryvist/splunk-homelab-alerts/compare/v0.24.0...v0.25.0) (2026-11-07)
+
+
+### Features
+
+* **alerts:** add disabled local agent detectors ([#70](https://github.com/dryvist/splunk-homelab-alerts/issues/70)) ([fb3c2b3](https://github.com/dryvist/splunk-homelab-alerts/commit/fb3c2b321c06a95c097fef0ac4dfc9f025040e48))
+
+## [0.24.0](https://github.com/dryvist/splunk-homelab-alerts/compare/v0.23.1...v0.24.0) (2026-10-30)
+
+
+### Features
+
+* **alerts:** detect a vzdump guest backup that starts and never ends ([#68](https://github.com/dryvist/splunk-homelab-alerts/issues/68)) ([4a6af33](https://github.com/dryvist/splunk-homelab-alerts/commit/4a6af334f49709e34a4baa97cd3d73a18ed69c68))
+
+## [0.23.1](https://github.com/dryvist/splunk-homelab-alerts/compare/v0.23.0...v0.23.1) (2026-10-28)
+
+
+### Bug Fixes
+
+* **alerts:** remove ZFS pool, drive SMART and macOS freeze detectors ([#66](https://github.com/dryvist/splunk-homelab-alerts/issues/66)) ([fbeacff](https://github.com/dryvist/splunk-homelab-alerts/commit/fbeacff322bd36e379bf2bf0a8ae1fa3db17e204))
+
+## [0.23.0](https://github.com/dryvist/splunk-homelab-alerts/compare/v0.22.0...v0.23.0) (2026-10-27)
+
+
+### Features
+
+* **alerts:** add macOS freeze and WindowServer watchdog alert ([#64](https://github.com/dryvist/splunk-homelab-alerts/issues/64)) ([a67c728](https://github.com/dryvist/splunk-homelab-alerts/commit/a67c72875dd1bd7b5819e225d6148297a6b18a90))
+
+## [0.22.0](https://github.com/dryvist/splunk-homelab-alerts/compare/v0.21.0...v0.22.0) (2026-10-27)
+
+
+### Features
+
+* **alerts:** add ZFS pool and drive SMART detectors ([#62](https://github.com/dryvist/splunk-homelab-alerts/issues/62)) ([6129668](https://github.com/dryvist/splunk-homelab-alerts/commit/6129668b36a59c55974c726d3545767f44754d4f))
+
+## [0.21.0](https://github.com/dryvist/splunk-homelab-alerts/compare/v0.20.1...v0.21.0) (2026-10-27)
+
+
+### Features
+
+* **alerts:** cover every scheduled backup job and PVE/PBS outcomes ([#60](https://github.com/dryvist/splunk-homelab-alerts/issues/60)) ([05a686d](https://github.com/dryvist/splunk-homelab-alerts/commit/05a686d67e286bc65b2d5bfc0d104ec788d0a39b))
+
+## [0.20.1](https://github.com/dryvist/splunk-homelab-alerts/compare/v0.20.0...v0.20.1) (2026-10-26)
+
+
+### Bug Fixes
+
+* **alerts:** enable the Homebox backup silence alert ([2347c1e](https://github.com/dryvist/splunk-homelab-alerts/commit/2347c1e34d686f3bce15f3a11537671957744267))
+* **alerts:** enable the Homebox backup silence alert ([#58](https://github.com/dryvist/splunk-homelab-alerts/issues/58)) ([5e8a451](https://github.com/dryvist/splunk-homelab-alerts/commit/5e8a451a56076392752c8d823f3002c334dcf8e1))
+
+## [0.20.0](https://github.com/dryvist/splunk-homelab-alerts/compare/v0.19.0...v0.20.0) (2026-10-25)
+
+
+### Features
+
+* cover the Nautobot backup units in the backup alerts ([#56](https://github.com/dryvist/splunk-homelab-alerts/issues/56)) ([b41e67b](https://github.com/dryvist/splunk-homelab-alerts/commit/b41e67b61194a8a04bed3ad2d9f8229a1e16d1be))
+
+## [0.19.0](https://github.com/dryvist/splunk-homelab-alerts/compare/v0.18.0...v0.19.0) (2026-10-25)
+
+
+### Features
+
+* alert on failed and silent backup units ([#54](https://github.com/dryvist/splunk-homelab-alerts/issues/54)) ([b7b5053](https://github.com/dryvist/splunk-homelab-alerts/commit/b7b50537e65977f497998b4f35645bfbac6e794f))
+
+## [0.18.0](https://github.com/dryvist/splunk-homelab-alerts/compare/v0.17.0...v0.18.0) (2026-10-24)
+
+
+### Features
+
+* **alerts:** enable storage capacity and database alerts ([#52](https://github.com/dryvist/splunk-homelab-alerts/issues/52)) ([8bcfa36](https://github.com/dryvist/splunk-homelab-alerts/commit/8bcfa361c832cb0dd06a2b645cffd4b30b84649f))
+
 ## [0.17.0](https://github.com/dryvist/splunk-homelab-alerts/compare/v0.16.0...v0.17.0) (2026-10-23)
 
 
