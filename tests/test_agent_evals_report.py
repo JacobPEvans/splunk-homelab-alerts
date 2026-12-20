@@ -71,6 +71,8 @@ class AgentEvalsDailyReportTest(unittest.TestCase):
         )
         self.assertIn('filter_model=replace(replace(tostring(model)', search)
         self.assertIn('filter_night=replace(replace(tostring(night)', search)
+        self.assertIn('filter_mode=replace(replace(tostring(mode)', search)
+        self.assertIn('mode=\\"".filter_mode."\\"', search)
         self.assertIn('urlescape("search ".search_filter)', search)
         self.assertNotIn('replace(search_filter, " ", "%20")', search)
         self.assertIn('agent_link_name=replace(agent_name, "[|>]", "")', search)
