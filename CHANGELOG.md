@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.32.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.31.1...v0.32.0) (2026-12-20)
+
+
+### Features
+
+* **reports:** add the daily agent-eval Slack report ([#93](https://github.com/JacobPEvans/splunk-homelab-alerts/issues/93)) ([757c787](https://github.com/JacobPEvans/splunk-homelab-alerts/commit/757c787f1d2cd2d2160e4a3d4df7ea835adfc0d3))
+
 ## [0.31.1](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.31.0...v0.31.1) (2026-12-19)
 
 
