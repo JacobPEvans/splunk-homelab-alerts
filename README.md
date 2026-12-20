@@ -60,13 +60,6 @@ class, model, and provider. It overrides the app defaults with scheduling and
 the Zammad action disabled, so it can be opened manually without dispatching an
 alert.
 
-### Reports
-
-- **Daily agent evals.** The `agent_evals_daily_report` search summarizes each
-  expected agent, model, mode, and night, suppressing pending rows until their
-  deadline. Webhook delivery stays off in the app; `ansible-splunk` enables it
-  in `local/` with the hub's YouTrack topic URL during installation.
-
 ## The `zammad` alert action
 
 `bin/zammad.py` opens a Zammad incident, or appends an article to the open one
