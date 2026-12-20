@@ -115,6 +115,15 @@ alert.
   Hermes cron agents — runs started, completed, failed, delivered, delivery
   failed and suppressed over 24 hours, with a TOTAL row.
 
+## Agent evaluation reports
+
+- `agent_evals_daily_report`: daily pass, fail, missing, or pending result for
+  each expected agent, model, mode, and night. The report suppresses pending
+  rows until their deadline and keeps webhook delivery disabled in the app;
+  `ansible-splunk` enables the Slack destination in `local/` during installation.
+  Configure the search owner with a UTC timezone because fallback night dates
+  use `strftime()`.
+
 ## The `zammad` alert action
 
 `bin/zammad.py` opens a Zammad incident, or appends an article to the open one
