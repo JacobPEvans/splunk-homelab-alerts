@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.32.1](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.32.0...v0.32.1) (2026-12-21)
+
+
+### Bug Fixes
+
+* declare the zammad alert action parameters ([#95](https://github.com/JacobPEvans/splunk-homelab-alerts/issues/95)) ([3a9dd1d](https://github.com/JacobPEvans/splunk-homelab-alerts/commit/3a9dd1deefbea8a3de8759ba7f7c57f578dee833))
+
 ## [0.32.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.31.1...v0.32.0) (2026-12-20)
 
 
