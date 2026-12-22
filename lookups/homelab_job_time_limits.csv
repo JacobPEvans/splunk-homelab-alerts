@@ -1,0 +1,10 @@
+system,job,limit_minutes,task
+Semaphore,ai-hermes-agent,75,12393
+Semaphore,ai-hermes-config,45,12385
+Semaphore,ai-llm-router,55,12394
+Semaphore,apps-agent-sandbox,55,12387
+Semaphore,apps-grafana,35,12388
+Semaphore,apps-openbao-kv-seed,45,12389
+Semaphore,apps-openbao-tagged,75,12390
+Semaphore,apps-vikunja,45,12391
+Semaphore,proxmox-ssh-ca-trust,60,12392

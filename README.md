@@ -80,6 +80,15 @@ Everything else — the Zammad action, group, priority, correlation key,
 `allow_skew` — comes from `[default]`. Override any of them by setting the same
 key in the stanza; the stanza wins.
 
+## Job run times
+
+- `HomelabAlert - job runs too long`: one critical alert per job name and day
+  when a Semaphore, Terrakube, Hatchet or Hermes job runs longer than 30
+  minutes, or longer than three times its median of 14 days plus 20 minutes. It
+  also covers jobs that still run. Checks every 5 minutes.
+- `lookups/homelab_job_time_limits.csv`: the jobs with a higher limit of their
+  own. Each line names the task that tracks making the job faster.
+
 ## Storage alerts
 
 - `HomelabAlert - ZFS pool fill warning`: reports the latest pool capacity in
