@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.35.1](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.35.0...v0.35.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* quote the alert hub fields inside the shared macro ([#103](https://github.com/JacobPEvans/splunk-homelab-alerts/issues/103)) ([71feb2f](https://github.com/JacobPEvans/splunk-homelab-alerts/commit/71feb2f401fea552e9fd3b7c9910420f856b77f3))
+
 ## [0.35.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.34.0...v0.35.0) (2026-12-22)
 
 
