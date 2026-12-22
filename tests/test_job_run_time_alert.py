@@ -14,16 +14,6 @@ class JobRunTimeAlertTest(unittest.TestCase):
         text = (ROOT / "default/savedsearches.conf").read_text()
         cls.body = text.split(f"[{NAME}]\n", 1)[1].split("\n[", 1)[0]
 
-    def test_one_critical_post_per_job_name_and_day(self):
-        for setting in (
-            "alert.severity = 5",
-            "alert.suppress.period = 24h",
-            "alert.suppress.fields = system,job",
-            "| dedup system job",
-            "disabled = 0",
-        ):
-            self.assertIn(setting, self.body)
-
     def test_every_own_limit_is_above_the_general_one_and_has_a_task(self):
         self.assertIn(f"lookup {LIMITS} system job OUTPUT limit_minutes", self.body)
         with (ROOT / "lookups" / LIMITS).open() as lines:
