@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.35.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.34.0...v0.35.0) (2026-12-22)
+
+
+### Features
+
+* alert once a day per job that runs far too long ([#101](https://github.com/JacobPEvans/splunk-homelab-alerts/issues/101)) ([4e93b16](https://github.com/JacobPEvans/splunk-homelab-alerts/commit/4e93b16824934461060ea46d5761bd534b719c78))
+
 ## [0.34.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.33.0...v0.34.0) (2026-12-22)
 
 
