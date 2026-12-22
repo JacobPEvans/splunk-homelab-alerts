@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.33.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.32.1...v0.33.0) (2026-12-22)
+
+
+### Features
+
+* alert when a host's OpenBao logins are refused ([#97](https://github.com/JacobPEvans/splunk-homelab-alerts/issues/97)) ([0510cfa](https://github.com/JacobPEvans/splunk-homelab-alerts/commit/0510cfa0640b9715ab515946bf2c3649c8b437aa))
+
 ## [0.32.1](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.32.0...v0.32.1) (2026-12-21)
 
 
