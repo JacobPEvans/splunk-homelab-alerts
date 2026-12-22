@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.35.2](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.35.1...v0.35.2) (2026-12-22)
+
+
+### Bug Fixes
+
+* leave unreadable sizes out of the object store alert ([#105](https://github.com/JacobPEvans/splunk-homelab-alerts/issues/105)) ([4483169](https://github.com/JacobPEvans/splunk-homelab-alerts/commit/4483169413d90569117c6c6248c2df6db78c9bd6))
+* let the router database alert need a lasting or shared fault ([#106](https://github.com/JacobPEvans/splunk-homelab-alerts/issues/106)) ([cad0aad](https://github.com/JacobPEvans/splunk-homelab-alerts/commit/cad0aadf373af700e73f2800d1e9e37962ba8e74))
+
 ## [0.35.1](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.35.0...v0.35.1) (2026-12-22)
 
 
