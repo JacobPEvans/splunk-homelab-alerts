@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.34.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.33.0...v0.34.0) (2026-12-22)
+
+
+### Features
+
+* alert when a Hermes host reports its model route down ([#99](https://github.com/JacobPEvans/splunk-homelab-alerts/issues/99)) ([6d34912](https://github.com/JacobPEvans/splunk-homelab-alerts/commit/6d34912029ebcc7c9bd65dba4e7353119ea4f8f0))
+
 ## [0.33.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.32.1...v0.33.0) (2026-12-22)
 
 
