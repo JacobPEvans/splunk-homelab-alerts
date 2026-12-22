@@ -18,6 +18,11 @@ class S2MacroKeepsResultFields(unittest.TestCase):
         self.assertIn("eval ", definition)
         self.assertNotRegex(definition, r"\|\s*(fields|table)\b")
 
+    def test_macro_quotes_every_argument(self):
+        # Splunk removes the outer quotes of a macro argument, so an unquoted text breaks the search.
+        definition = _macro_definition("homelab_s2(5)")
+        self.assertNotRegex(definition, r"""(?<!["'])\$(check|tier|owner|action|subject)\$""")
+
 
 if __name__ == "__main__":
     unittest.main()
