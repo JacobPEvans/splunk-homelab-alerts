@@ -86,6 +86,8 @@ key in the stanza; the stanza wins.
   when a Semaphore, Terrakube, Hatchet or Hermes job runs longer than 30
   minutes, or longer than three times its median of 14 days plus 20 minutes. It
   also covers jobs that still run. Checks every 5 minutes.
+- `HomelabAlert - jobs that never succeed`: one post a day that names every
+  Semaphore job with three or more failures and no success in 30 days.
 - `lookups/homelab_job_time_limits.csv`: the jobs with a higher limit of their
   own. Each line names the task that tracks making the job faster.
 
