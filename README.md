@@ -91,6 +91,14 @@ key in the stanza; the stanza wins.
 - `lookups/homelab_job_time_limits.csv`: the jobs with a higher limit of their
   own. Each line names the task that tracks making the job faster.
 
+## Mac alerts
+
+- `HomelabAlert - launchd job keeps failing`: reports a launchd job that ended
+  with an error on each of its last three runs, with severity 3. Checks hourly
+  and opens one ticket per host and job. A job is only judged once three runs
+  fall inside the 73-hour window; jobs that Apple ships and single SSH sessions
+  are left out.
+
 ## Storage alerts
 
 - `HomelabAlert - ZFS pool fill warning`: reports the latest pool capacity in
