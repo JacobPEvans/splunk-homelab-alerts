@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.36.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.35.2...v0.36.0) (2026-12-23)
+
+
+### Features
+
+* **alerts:** report Semaphore jobs that never succeed ([#108](https://github.com/JacobPEvans/splunk-homelab-alerts/issues/108)) ([03ea203](https://github.com/JacobPEvans/splunk-homelab-alerts/commit/03ea20345aa68874099cdebf291402c9319c7d77))
+
 ## [0.35.2](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.35.1...v0.35.2) (2026-12-22)
 
 
