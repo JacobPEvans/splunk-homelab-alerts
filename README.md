@@ -126,6 +126,19 @@ alert.
   Hermes cron agents — runs started, completed, failed, delivered, delivery
   failed and suppressed over 24 hours, with a TOTAL row.
 
+## Recovered alerts
+
+- `homelab_alert_recovered` and `homelab_alert_recovered_critical`: every 10
+  minutes, name every alert of the `keystone` and `critical` hub topics that
+  was over its line and has been healthy for three checks in a row — one row
+  per alert and per time it was over its line.
+- A check counts as healthy only when the search ran, read events, and
+  returned none of them, and the last hit has to be at least an hour old. An
+  alert about a one-time event never appears: when nothing happened, it finds
+  no data at all.
+- Both are reports, not detectors: the Zammad action stays off and the
+  deployment gives them their own message with a "resolved" mark.
+
 ## Agent evaluation reports
 
 - `agent_evals_daily_report`: daily pass, fail, missing, or pending result for
