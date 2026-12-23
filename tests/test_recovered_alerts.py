@@ -87,6 +87,10 @@ class RecoveredAlertsReportTest(unittest.TestCase):
         body = stanza(self.macros, MACRO)
 
         self.assertIn("tonumber(result_count)=0 AND tonumber(event_count)>0", body)
+        self.assertIn("info!=granted", body)
+        self.assertIn('info="completed"', body)
+        self.assertIn("disabled=0 is_scheduled=1", body)
+        self.assertIn("now()-checked_at<=checked_at-third_at+600", body)
 
     def test_the_macro_definition_is_one_line(self):
         body = stanza(self.macros, MACRO)
