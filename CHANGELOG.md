@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.37.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.36.0...v0.37.0) (2026-12-23)
+
+
+### Features
+
+* **hermes:** alert when a tracker tool server stays parked ([#110](https://github.com/JacobPEvans/splunk-homelab-alerts/issues/110)) ([c1e165a](https://github.com/JacobPEvans/splunk-homelab-alerts/commit/c1e165ac5b4cb377b51f399a6409215c33781b27))
+
 ## [0.36.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.35.2...v0.36.0) (2026-12-23)
 
 
