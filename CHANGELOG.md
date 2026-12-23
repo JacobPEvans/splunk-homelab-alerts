@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.39.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.38.0...v0.39.0) (2026-12-23)
+
+
+### Features
+
+* **alerts:** report alerts that have recovered ([#114](https://github.com/JacobPEvans/splunk-homelab-alerts/issues/114)) ([f91417b](https://github.com/JacobPEvans/splunk-homelab-alerts/commit/f91417b8548552835fcdd4191485cf96dc2aedbe))
+
 ## [0.38.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.37.0...v0.38.0) (2026-12-23)
 
 
