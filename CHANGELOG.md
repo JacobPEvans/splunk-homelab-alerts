@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.38.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.37.0...v0.38.0) (2026-12-23)
+
+
+### Features
+
+* **alerts:** report launchd jobs that keep failing ([#112](https://github.com/JacobPEvans/splunk-homelab-alerts/issues/112)) ([3366a61](https://github.com/JacobPEvans/splunk-homelab-alerts/commit/3366a6128226e409d5ed99f14c6bdfd97b77375d))
+
 ## [0.37.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.36.0...v0.37.0) (2026-12-23)
 
 
