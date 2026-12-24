@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.40.1](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.40.0...v0.40.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* **alerts:** report an alert as over after 24 hours without a hit ([#121](https://github.com/JacobPEvans/splunk-homelab-alerts/issues/121)) ([97b1388](https://github.com/JacobPEvans/splunk-homelab-alerts/commit/97b1388ffa6bb37ba8c5adc2f906a205fd6890c9))
+
 ## [0.40.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.39.1...v0.40.0) (2026-12-24)
 
 
