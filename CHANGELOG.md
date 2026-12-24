@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.42.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.41.0...v0.42.0) (2026-12-24)
+
+
+### Features
+
+* **alerts:** report a lost link between the Macs of the model cluster ([#128](https://github.com/JacobPEvans/splunk-homelab-alerts/issues/128)) ([af7d7a5](https://github.com/JacobPEvans/splunk-homelab-alerts/commit/af7d7a5036d90325546c8288934d67f389f391e6))
+
 ## [0.41.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.40.2...v0.41.0) (2026-12-24)
 
 
