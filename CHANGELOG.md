@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.40.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.39.1...v0.40.0) (2026-12-24)
+
+
+### Features
+
+* **alerts:** name the jobs that come close to their time limit ([#119](https://github.com/JacobPEvans/splunk-homelab-alerts/issues/119)) ([3ba62ea](https://github.com/JacobPEvans/splunk-homelab-alerts/commit/3ba62ea0b835d8fd65e22fa21ed1b93cccc04534))
+* **alerts:** report a job that its time limit ended ([#118](https://github.com/JacobPEvans/splunk-homelab-alerts/issues/118)) ([9e23d30](https://github.com/JacobPEvans/splunk-homelab-alerts/commit/9e23d307dd7acedd6fc58901815d96f250d35641))
+
 ## [0.39.1](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.39.0...v0.39.1) (2026-12-24)
 
 
