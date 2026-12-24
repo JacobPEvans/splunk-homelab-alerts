@@ -92,6 +92,53 @@ class RecoveredAlertsReportTest(unittest.TestCase):
         self.assertIn("disabled=0 is_scheduled=1", body)
         self.assertIn("now()-checked_at<=checked_at-third_at+600", body)
 
+    def test_a_quiet_day_never_closes_an_alert_about_missing_data(self):
+        body = stanza(self.macros, MACRO)
+
+        self.assertIn("hits_without_events=0 AND stays_open=0", body)
+        pattern = re.search(r'match\(savedsearch_name,"([^"]+)"\)', body).group(1)
+        about_silence = re.compile(
+            r"(?i)silence|no (successful|matching)|never succeed|reported offline"
+        )
+        names = []
+        for name in re.findall(r"(?m)^\[([^\]]+)\]", self.saved):
+            found = re.search(r"(?m)^description = (.+)$", stanza(self.saved, name))
+            if found and about_silence.search(found.group(1)):
+                names.append(name)
+        self.assertIn("HomelabAlert - nightly backup silent", names)
+        for name in names:
+            self.assertRegex(name, pattern)
+
+    def test_a_quiet_day_never_closes_an_event_a_person_has_to_look_at(self):
+        body = stanza(self.macros, MACRO)
+
+        pattern = re.search(r'match\(savedsearch_name,"([^"]+)"\)', body).group(1)
+        for name in (
+            "openbao_privileged_use",
+            "openbao_window_rbac_write",
+            "unifi_ips_threat",
+            "mac_kernel_panic_jetsam_arrival",
+        ):
+            self.assertRegex(name, pattern)
+
+    def test_a_quiet_day_needs_24_hours_without_a_failed_run(self):
+        body = stanza(self.macros, MACRO)
+
+        self.assertIn(
+            '_time>=relative_time(now(),"-24h") AND (info!="completed" OR '
+            'coalesce(fully_completed_search,"true")!="true"))) AS failed_runs',
+            body,
+        )
+        self.assertIn("quiet_runs=3 AND failed_runs=0", body)
+
+    def test_the_proof_says_no_hit_for_24_hours(self):
+        body = stanza(self.macros, MACRO)
+
+        self.assertIn(
+            'fired_at<relative_time(now(),"-24h"),"no hit for 24 hours")', body
+        )
+        self.assertIn("last_check, proof, fired_at", body)
+
     def test_the_macro_definition_is_one_line(self):
         body = stanza(self.macros, MACRO)
 
