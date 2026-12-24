@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.39.1](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.39.0...v0.39.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* **alerts:** name one owner in the silence detectors ([#116](https://github.com/JacobPEvans/splunk-homelab-alerts/issues/116)) ([9aed4b4](https://github.com/JacobPEvans/splunk-homelab-alerts/commit/9aed4b4a586fe694fd504da5488abdef2204b730))
+
 ## [0.39.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.38.0...v0.39.0) (2026-12-23)
 
 
