@@ -56,8 +56,14 @@ disabled = 0
   days at 10:20 UTC.
 - `HomelabAlert - backup vzdump task failed`: reports Proxmox VE (PVE) task
   errors every 15 minutes.
-- `HomelabAlert - backup vzdump task missed`: reports expected PVE nodes without
-  a successful vzdump task in 26 hours at 10:25 UTC.
+- `HomelabAlert - backup job did not start`: reports a scheduled backup job that
+  stays away longer than its own longest pause.
+- `HomelabAlert - guest without a backup`: sends one message for each guest whose
+  last backup passed the age limit, and names another copy if there is one.
+- `HomelabAlert - guests without a backup, weekly list`: lists on Monday every
+  guest that is still without a backup.
+- `HomelabAlert - replication job fails`: lists for each node the replication
+  jobs that failed three times in a row.
 - `HomelabAlert - backup vzdump task stuck`: reports tasks without an end line
   after 4 hours at 10:30 UTC.
 - `HomelabAlert - backup vzdump guest stalled`: reports a guest whose vzdump
