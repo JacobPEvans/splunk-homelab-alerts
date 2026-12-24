@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 BACKUP_DETECTORS = (
     "HomelabAlert - backup vzdump task failed",
-    "HomelabAlert - backup vzdump task missed",
+    "HomelabAlert - backup job did not start",
     "HomelabAlert - backup vzdump task stuck",
     "HomelabAlert - backup vzdump guest stalled",
     "HomelabAlert - backup PBS status failed",
@@ -70,12 +70,11 @@ class MaintenanceWindowAlertsTest(unittest.TestCase):
             {"job": "verify-pve-backups-verify", "class": "P2", "outcome": "fail", "age_seconds": "-1"},
         )
 
-    def test_expected_node_macro_is_empty_safe(self):
-        self.assertIn('definition = ""', stanza(self.macros, "homelab_vzdump_expected_nodes"))
-        self.assertIn(
-            "where len(`homelab_vzdump_expected_nodes`) > 0",
-            stanza(self.saved, "HomelabAlert - backup vzdump task missed"),
-        )
+    def test_a_guest_is_left_out_by_its_tag_and_speaks_once(self):
+        self.assertIn("`homelab_no_backup_tag`", stanza(self.macros, "homelab_guest_backup_ages"))
+        body = stanza(self.saved, "HomelabAlert - guest without a backup")
+        self.assertIn("hours_without<`homelab_guest_backup_max_age_hours`+24", body)
+        self.assertIn("alert.suppress.period = 24h\nalert.suppress.fields = vmid", body)
 
     def test_guest_stall_alert_matches_the_hermes_name_and_its_schedule(self):
         body = stanza(self.saved, GUEST_STALL)
