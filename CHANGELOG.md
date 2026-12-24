@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.40.2](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.40.1...v0.40.2) (2026-12-24)
+
+
+### Bug Fixes
+
+* **alerts:** count Semaphore runs stopped by the job wrapper as cut by their limit ([#123](https://github.com/JacobPEvans/splunk-homelab-alerts/issues/123)) ([ad0d55d](https://github.com/JacobPEvans/splunk-homelab-alerts/commit/ad0d55df15f3fd9283cadbce279533cf4f8859c9))
+
 ## [0.40.1](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.40.0...v0.40.1) (2026-12-24)
 
 
