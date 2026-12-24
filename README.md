@@ -103,6 +103,12 @@ key in the stanza; the stanza wins.
   and opens one ticket per host and job. A job is only judged once three runs
   fall inside the 73-hour window; jobs that Apple ships and single SSH sessions
   are left out.
+- `HomelabAlert - Mac cluster link lost`: reports that the model server that
+  runs across two Macs lost the connection between them, with severity 4. The
+  server recovers by itself, so the alert is reported as over after 24 hours
+  without another loss.
+- `HomelabAlert - Mac cluster link lost repeatedly`: the same loss at least 3
+  times in 24 hours, with severity 5.
 
 ## Storage alerts
 
