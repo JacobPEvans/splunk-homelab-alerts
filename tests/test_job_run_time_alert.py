@@ -36,6 +36,7 @@ class JobCutAlertTest(unittest.TestCase):
         lines = {
             'msg="Task started" context=task_pool task_id=7 task_name="apps-demo @ develop"': {"run": "7", "job": "apps-demo"},
             'msg="Task status updated" status=error task_id=7': {"run": "7", "phase": "error"},
+            'msg="launch job failed" error="exit status 124" task_id=7 task_status=starting': {"run": "7", "phase": "starting"},
             "Updating last status for workspace demo-live to running (job 9 is": {"run": "9", "job": "demo-live"},
             "Closing Job 9 as failed: The run did not finish within 1 hours and was closed.": {"run": "9", "limit": "1 hours"},
         }
