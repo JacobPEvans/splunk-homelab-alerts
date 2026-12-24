@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.41.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.40.2...v0.41.0) (2026-12-24)
+
+
+### Features
+
+* add four review searches that an agent runs by name ([41eb0f4](https://github.com/JacobPEvans/splunk-homelab-alerts/commit/41eb0f449211171abd875eee81f8359dcb631667))
+* add named searches for the daily reviews ([#126](https://github.com/JacobPEvans/splunk-homelab-alerts/issues/126)) ([41eb0f4](https://github.com/JacobPEvans/splunk-homelab-alerts/commit/41eb0f449211171abd875eee81f8359dcb631667))
+* name each guest without a backup and each backup job that stays away ([#125](https://github.com/JacobPEvans/splunk-homelab-alerts/issues/125)) ([e4cff01](https://github.com/JacobPEvans/splunk-homelab-alerts/commit/e4cff014f028df4e26a21ff20e83b4a300f09aa4))
+
 ## [0.40.2](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.40.1...v0.40.2) (2026-12-24)
 
 
