@@ -25,7 +25,8 @@ class MacClusterLinkAlertTest(unittest.TestCase):
                 self.assertIn(f"search = {LOSS}", body)
                 self.assertIn(f"\nalert.severity = {severity}\n", body)
                 self.assertIn(f"\ndispatch.earliest_time = {window}\n", body)
-        self.assertIn("where losses>=3", self.stanza("Mac cluster link lost repeatedly"))
+        repeated = self.stanza("Mac cluster link lost repeatedly")
+        self.assertIn("bin _time span=1m \\\n    | stats dc(_time) AS losses BY host \\\n    | where losses>=3", repeated)
 
     def test_both_alerts_are_reported_as_over(self):
         macros = (ROOT / "default/macros.conf").read_text()
