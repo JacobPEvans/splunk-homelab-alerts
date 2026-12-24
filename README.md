@@ -88,6 +88,9 @@ key in the stanza; the stanza wins.
   also covers jobs that still run. Checks every 5 minutes.
 - `HomelabAlert - jobs that never succeed`: one post a day that names every
   Semaphore job with three or more failures and no success in 30 days.
+- `HomelabAlert - jobs close to their limit`: one post a day that names every
+  GitHub and Semaphore job whose slowest good run of the day used more than 80
+  percent of its time limit.
 - `lookups/homelab_job_time_limits.csv`: the jobs with a higher limit of their
   own. Each line names the task that tracks making the job faster.
 
