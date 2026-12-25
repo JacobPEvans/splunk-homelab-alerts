@@ -175,12 +175,12 @@ alert.
 
 ## Agent evaluation reports
 
-- `agent_evals_daily_report`: daily pass, fail, missing, or pending result for
-  each expected agent, model, mode, and night. The report suppresses pending
-  rows until their deadline and keeps webhook delivery disabled in the app;
-  `ansible-splunk` enables the Slack destination in `local/` during installation.
-  Configure the search owner with a UTC timezone because fallback night dates
-  use `strftime()`.
+- `agent_evals_daily_report`: one message a day with what did not run, then each
+  suite and model against its last eight days. `ansible-splunk` turns the
+  delivery on in `local/`.
+- Two alerts read the same rows: no result last night, and a result below the
+  range of those days, whose ticket a person closes. A new suite or model joins
+  with its first event. All run Monday to Saturday, like the nightly job.
 
 ## The `zammad` alert action
 
