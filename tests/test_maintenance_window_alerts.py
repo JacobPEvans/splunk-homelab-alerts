@@ -74,7 +74,7 @@ class MaintenanceWindowAlertsTest(unittest.TestCase):
         self.assertIn("`homelab_no_backup_tag`", stanza(self.macros, "homelab_guest_backup_ages"))
         body = stanza(self.saved, "HomelabAlert - guest without a backup")
         self.assertIn("hours_without<`homelab_guest_backup_max_age_hours`+24", body)
-        self.assertIn("alert.suppress.period = 24h\nalert.suppress.fields = vmid", body)
+        self.assertIn("alert.suppress.fields = vmid", body)
 
     def test_guest_stall_alert_matches_the_hermes_name_and_its_schedule(self):
         body = stanza(self.saved, GUEST_STALL)

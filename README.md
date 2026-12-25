@@ -74,7 +74,7 @@ disabled = 0
   weekly verification or garbage collection older than 8 days. Checks every 15
   minutes.
 - `HomelabAlert - backup PBS task failed`: reports PBS task errors every 15
-  minutes.
+  minutes, one result per host and error.
 
 The vzdump expected-node macro is empty until nodes are configured, so the
 missed-run alert returns no rows by default. The PBS alerts require `pbs-status`

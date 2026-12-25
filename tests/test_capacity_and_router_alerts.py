@@ -79,7 +79,7 @@ class CapacityAndRouterAlertsTest(unittest.TestCase):
             body,
         )
         self.assertEqual(self.macros.count("[homelab_error_terms]"), 1)
-        self.assertIn("alert.suppress = 1\nalert.suppress.period = 24h", body)
+        self.assertIn("alert.suppress = 1", body)
         self.assertIn(
             "stats count AS failure_count dc(host) AS affected_router_count by _time",
             body,

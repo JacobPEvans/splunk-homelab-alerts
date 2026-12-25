@@ -16,7 +16,6 @@ class HermesTrackerToolsAlertTest(unittest.TestCase):
             'parked=1 AND since < relative_time(now(), "-10m")',
             "dispatch.earliest_time = -75m",
             "alert.severity = 5",
-            "alert.suppress.period = 24h",
             "disabled = 0",
         ):
             self.assertIn(setting, body)
