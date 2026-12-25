@@ -94,8 +94,8 @@ key in the stanza; the stanza wins.
   also covers jobs that still run. Checks every 5 minutes.
 - `HomelabAlert - job cut by its limit`: one alert per job and day when a time
   limit ended a GitHub, Semaphore or Terrakube job. Checks every 15 minutes.
-- `HomelabAlert - jobs that never succeed`: one post a day that names every
-  Semaphore job with three or more failures and no success in 30 days.
+- `HomelabAlert - Semaphore job keeps failing`: hourly, one ticket per job whose
+  last three runs failed. The row's `ticket_for` joins the title.
 - `HomelabAlert - jobs close to their limit`: one post a day that names every
   GitHub and Semaphore job whose slowest good run of the day used more than 80
   percent of its time limit.
@@ -155,8 +155,10 @@ alert.
 
 - `homelab_alert_recovered` and `homelab_alert_recovered_critical`: every 10
   minutes, name every alert of the `keystone` and `critical` hub topics that
-  was over its line and has been healthy for three checks in a row — one row
-  per alert and per time it was over its line.
+  has been healthy for three checks in a row — one row per time it was over its
+  line.
+- `homelab_alert_recovered_jobs`: hourly, closes the ticket of a Semaphore job
+  that ran well again.
 - A check counts as healthy only when the search ran, read events, and
   returned none of them, and the last hit has to be at least an hour old.
 - A search that matches only the fault itself reads no events when all is well.
@@ -166,8 +168,8 @@ alert.
 - Never named after a quiet day: alerts whose finding is missing data, and
   events a person has to look at (privileged use, intrusion attempts, kernel
   panics).
-- Both are reports, not detectors: the Zammad action stays off and the
-  deployment gives them their own message with a "resolved" mark.
+- All three are reports: the Zammad action is off, the deployment sends their
+  message with a "resolved" mark.
 
 ## Agent evaluation reports
 
