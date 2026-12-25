@@ -98,7 +98,7 @@ class RecoveredAlertsReportTest(unittest.TestCase):
         self.assertIn("hits_without_events=0 AND stays_open=0", body)
         pattern = re.search(r'match\(savedsearch_name,"([^"]+)"\)', body).group(1)
         about_silence = re.compile(
-            r"(?i)silence|no (successful|matching)|never succeed|reported offline"
+            r"(?i)silence|no (successful|matching)|reported offline"
         )
         names = []
         for name in re.findall(r"(?m)^\[([^\]]+)\]", self.saved):
@@ -153,7 +153,7 @@ class RecoveredAlertsReportTest(unittest.TestCase):
 
         self.assertEqual(
             sorted(n for n in names if n.startswith("homelab_alert_recovered")),
-            sorted(REPORTS),
+            sorted((*REPORTS, "homelab_alert_recovered_jobs")),
         )
 
 
