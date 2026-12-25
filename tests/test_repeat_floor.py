@@ -35,6 +35,10 @@ class RepeatFloorTest(unittest.TestCase):
             if stanza.get("alert.suppress") == "1":
                 with self.subTest(search=name):
                     self.assertEqual("alert.suppress.fields" in stanza, stanza.get("alert.digest_mode") == "0")
+                    # The macro of the recovered reports sets their fields; test_recovered_alerts.py covers them.
+                    if not stanza["search"].startswith("`homelab_recovered_alerts"):
+                        for field in stanza.get("alert.suppress.fields", "").split(","):
+                            self.assertIn(field, stanza["search"], "a field without a value holds back every result")
 
 
 if __name__ == "__main__":
