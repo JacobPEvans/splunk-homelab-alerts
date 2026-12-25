@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.43.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.42.0...v0.43.0) (2026-12-25)
+
+
+### Features
+
+* **alerts:** report the same finding at most once a day ([#130](https://github.com/JacobPEvans/splunk-homelab-alerts/issues/130)) ([385fd6b](https://github.com/JacobPEvans/splunk-homelab-alerts/commit/385fd6b1a62d4c2607551b2a49ed80c18d42b40a))
+
 ## [0.42.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.41.0...v0.42.0) (2026-12-24)
 
 
