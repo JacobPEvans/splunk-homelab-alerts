@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.44.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.43.0...v0.44.0) (2026-12-25)
+
+
+### Features
+
+* **alerts:** open one ticket per Semaphore job that keeps failing ([#133](https://github.com/JacobPEvans/splunk-homelab-alerts/issues/133)) ([34ffad8](https://github.com/JacobPEvans/splunk-homelab-alerts/commit/34ffad808194713daa044bc189db1f301e75ad35))
+
 ## [0.43.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.42.0...v0.43.0) (2026-12-25)
 
 
