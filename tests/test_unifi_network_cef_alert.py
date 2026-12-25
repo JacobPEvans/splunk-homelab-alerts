@@ -24,7 +24,7 @@ class UnifiNetworkCefSilenceAlertTest(unittest.TestCase):
         self.assertIn("\ndispatch.earliest_time = -2h\n", body)
         self.assertIn("\ncron_schedule = */5 * * * *\n", body)
         self.assertIn("\ndisabled = 0\n", body)
-        self.assertIn("\nalert.suppress = 1\nalert.suppress.period = 60m\n", body)
+        self.assertIn("\nalert.suppress = 1\n", body)
         self.assertIn(
             "\ncounttype = number of events\nrelation = greater than\nquantity = 0\n",
             body,

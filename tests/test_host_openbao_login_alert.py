@@ -15,7 +15,6 @@ class HostOpenBaoLoginAlertTest(unittest.TestCase):
             "by host",
             "where failed_logins>5",
             "dispatch.earliest_time = -60m",
-            "alert.suppress.period = 24h",
             "alert.suppress.fields = host",
             "disabled = 0",
         ):

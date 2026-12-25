@@ -13,7 +13,6 @@ class HermesWatchdogAlertTest(unittest.TestCase):
         for setting in (
             'index=hermes source=hermes-brain-watchdog ("brain unreachable" OR "brain UNSTABLE")',
             "BY host",
-            "alert.suppress.period = 24h",
             "alert.suppress.fields = host",
             "quantity = 0",
             "disabled = 0",

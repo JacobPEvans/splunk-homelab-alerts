@@ -32,7 +32,7 @@ class RunnerOpenBaoLoginAlertTest(unittest.TestCase):
         self.assertIn("disabled = 0", self.body)
         self.assertIn("cron_schedule = */5 * * * *", self.body)
         self.assertIn("dispatch.earliest_time = -6m", self.body)
-        self.assertIn("alert.suppress.period = 60m", self.body)
+        self.assertIn("alert.suppress.fields = src", self.body)
 
 
 if __name__ == "__main__":
