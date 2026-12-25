@@ -1,0 +1,33 @@
+import unittest
+
+from test_agent_evals_report import _conf
+
+FIRST, SECOND, TOOL = (f"HomelabAlert - {name}" for name in (
+    "agent check failed in Slack", "agent check still failing", "agent tool mostly fails"))
+
+
+class AgentAbilityAlertsTest(unittest.TestCase):
+    def setUp(self):
+        self.searches = _conf("default/savedsearches.conf")
+
+    def test_the_first_miss_opens_a_ticket_and_the_second_pages_on_the_same_ticket(self):
+        for name, rule, tier in ((FIRST, "where missed=1 ", "alert"), (SECOND, "where missed>=2 ", "critical")):
+            with self.subTest(name):
+                alert = self.searches[name]
+                self.assertTrue(alert["search"].startswith("`agent_slack_checks`"))
+                self.assertIn(rule, alert["search"])
+                self.assertIn(f'","{tier}","homelab-ops"', alert["search"])
+                self.assertEqual(alert["action.zammad.param.correlation_key"],
+                                 f"{FIRST} - $result.agent$ - $result.case$")
+
+    def test_a_check_that_was_announced_and_has_no_result_is_missed(self):
+        checks = _conf("default/macros.conf")["agent_slack_checks"]["definition"]
+        self.assertIn('sourcetype="agent_eval:expected"', checks)
+        self.assertIn("good=if(results>0 AND passed=results AND results>=wanted", checks)
+
+    def test_a_tool_needs_20_calls_and_half_of_them_failed(self):
+        self.assertIn("where calls>=20 AND failed/calls>=0.5", self.searches[TOOL]["search"])
+
+
+if __name__ == "__main__":
+    unittest.main()
