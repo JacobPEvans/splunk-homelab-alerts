@@ -178,8 +178,9 @@ alert.
 - `agent_evals_daily_report`: one message a day with what did not run, then each
   suite and model against its last eight days. `ansible-splunk` turns the
   delivery on in `local/`.
-- Two alerts read the same rows: no result for 26 hours, and a result below the
-  range of those days. A new suite or model joins with its first event.
+- Two alerts read the same rows: no result last night, and a result below the
+  range of those days, whose ticket a person closes. A new suite or model joins
+  with its first event. All run Monday to Saturday, like the nightly job.
 
 ## The `zammad` alert action
 
