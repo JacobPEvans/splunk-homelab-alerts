@@ -6,14 +6,10 @@ defaults every homelab detector inherits.
 ## Why a `[default]` stanza and not a stanza-name prefix
 
 `savedsearches.conf` has **no prefix-based stanza inheritance**. A stanza named
-`[HomelabAlert - foo]` inherits nothing from a `[HomelabAlert]` stanza — this
-was measured against Splunk 10.2.0, where a child stanza read back the global
-default severity and an empty cron rather than the parent's values. `[default]`
-is the only inheritance mechanism the file offers.
-
-`[default]` is scoped to the app that declares it. Also measured: a `[default]`
-in a throwaway app reached its own searches and none of the 787 owned by the
-other 24 apps on the instance.
+`[HomelabAlert - foo]` inherits nothing from a `[HomelabAlert]` stanza.
+`[default]` is the only inheritance mechanism the file offers, and it reaches
+only the app that declares it. The comment at the top of
+`default/savedsearches.conf` holds the measurements.
 
 So the `HomelabAlert` prefix is organizational, not mechanical. It groups
 alerts in the UI, and because the stanza name is the Zammad ticket title, it
@@ -123,6 +119,12 @@ key in the stanza; the stanza wins.
 - `HomelabAlert - ZFS pool days to full`: fits a linear trend to seven days of
   free space and reports a projected fill under 30 days; flat or growing free
   space is skipped.
+
+## Web proxy alerts
+
+- `HomelabAlert - web proxy refused an address`: reports each target that was
+  asked for by address and refused, with severity 3. Names that were refused
+  are left out.
 
 ## Local agent alerts
 
