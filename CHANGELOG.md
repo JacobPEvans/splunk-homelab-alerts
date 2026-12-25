@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.46.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.45.0...v0.46.0) (2026-12-25)
+
+
+### Features
+
+* **alerts:** report an agent whose checks fail or stay silent ([#136](https://github.com/JacobPEvans/splunk-homelab-alerts/issues/136)) ([fdd5cd6](https://github.com/JacobPEvans/splunk-homelab-alerts/commit/fdd5cd68bf04f5e51dcee5f78692c79d50b0b6af))
+
 ## [0.45.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.44.0...v0.45.0) (2026-12-25)
 
 
