@@ -10,11 +10,13 @@ MINUTES = {"m": 1, "h": 60, "d": 1440}
 
 
 class RepeatFloorTest(unittest.TestCase):
+    def setUp(self):
+        self.saved = configparser.RawConfigParser(default_section="default", delimiters=("=",))
+        self.saved.read_string((ROOT / "default/savedsearches.conf").read_text())
+
     def test_a_detector_repeats_a_finding_after_a_day_at_the_earliest(self):
-        saved = configparser.RawConfigParser(default_section="default", delimiters=("=",))
-        saved.read_string((ROOT / "default/savedsearches.conf").read_text())
-        for name in saved.sections():
-            stanza = saved[name]
+        for name in self.saved.sections():
+            stanza = self.saved[name]
             if stanza.get("alert.suppress") != "1":
                 continue
             period = stanza["alert.suppress.period"]
@@ -25,6 +27,14 @@ class RepeatFloorTest(unittest.TestCase):
                     self.assertLess(int(period[:-1]), 24, "the start drifts, so 24 hours hides every other run")
                 else:
                     self.assertGreaterEqual(int(period[:-1]) * MINUTES[period[-1]], 1440)
+
+    def test_a_repeat_block_by_field_never_hides_another_result(self):
+        # In digest mode Splunk sends only the first result and holds back the whole alert.
+        for name in self.saved.sections():
+            stanza = self.saved[name]
+            if stanza.get("alert.suppress") == "1":
+                with self.subTest(search=name):
+                    self.assertEqual("alert.suppress.fields" in stanza, stanza.get("alert.digest_mode") == "0")
 
 
 if __name__ == "__main__":
