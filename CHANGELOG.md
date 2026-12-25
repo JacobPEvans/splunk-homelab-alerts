@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.45.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.44.0...v0.45.0) (2026-12-25)
+
+
+### Features
+
+* **alerts:** report addresses that the web proxy refused ([#132](https://github.com/JacobPEvans/splunk-homelab-alerts/issues/132)) ([a73c9b6](https://github.com/JacobPEvans/splunk-homelab-alerts/commit/a73c9b647da33a2d9440426612e606712021b30c))
+
 ## [0.44.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.43.0...v0.44.0) (2026-12-25)
 
 
