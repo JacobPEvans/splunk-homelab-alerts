@@ -14,14 +14,24 @@ class RepeatFloorTest(unittest.TestCase):
         self.saved = configparser.RawConfigParser(default_section="default", delimiters=("=",))
         self.saved.read_string((ROOT / "default/savedsearches.conf").read_text())
 
+    def test_detectors_running_more_than_once_a_day_suppress_repeats(self):
+        for name in self.saved.sections():
+            stanza = self.saved[name]
+            if stanza.get("action.zammad") == "0":
+                continue
+            minute, hour, *_ = stanza["cron_schedule"].split()
+            if not (minute.isdigit() and hour.isdigit()):
+                with self.subTest(search=name):
+                    self.assertEqual(stanza.get("alert.suppress"), "1")
+
     def test_a_detector_repeats_a_finding_after_a_day_at_the_earliest(self):
         for name in self.saved.sections():
             stanza = self.saved[name]
             if stanza.get("alert.suppress") != "1":
                 continue
             period = stanza["alert.suppress.period"]
-            _, hour, *days = stanza["cron_schedule"].split()
-            runs_once_a_day = hour.isdigit() and days == ["*", "*", "*"]
+            minute, hour, *days = stanza["cron_schedule"].split()
+            runs_once_a_day = minute.isdigit() and hour.isdigit() and days == ["*", "*", "*"]
             with self.subTest(search=name):
                 if runs_once_a_day and period.endswith("h"):
                     self.assertLess(int(period[:-1]), 24, "the start drifts, so 24 hours hides every other run")

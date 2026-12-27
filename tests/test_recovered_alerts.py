@@ -78,6 +78,25 @@ class RecoveredAlertsReportTest(unittest.TestCase):
             schedules.append(minutes)
         self.assertNotEqual(schedules[0], schedules[1])
 
+    def test_recovery_keeps_the_topic_with_or_without_area_tags(self):
+        body = stanza(self.macros, MACRO)
+        path = re.search(r'rex field=action\.webhook\.param\.url "[^"]+/([^"]+)"', body).group(1)
+        pattern = re.compile(path.replace("(?<", "(?P<"))
+        for value, topic, area in (
+            ("keystone?priority=high", "keystone", None),
+            ("critical", "critical", None),
+            ("alert?tpl=yes&tags=storage,firing", "alert", "storage"),
+            ("$result.severity$?tpl=yes&tags=automation,firing", "$result.severity$", "automation"),
+        ):
+            with self.subTest(path=value):
+                self.assertEqual(pattern.match(value).groupdict(), {"topic": topic, "area": area})
+        self.assertIn("table app, savedsearch_name, topic, area]", body)
+        self.assertIn("table savedsearch_name, area, last_fired, last_check, proof, fired_at", body)
+        self.assertIn(
+            'where topic="$topic$" OR ("$topic$"="keystone" AND (topic="alert" OR like(topic,"%result.severity%")))',
+            body,
+        )
+
     def test_the_macro_never_reads_its_own_reports(self):
         body = stanza(self.macros, MACRO)
 
