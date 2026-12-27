@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.48.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.47.2...v0.48.0) (2026-12-27)
+
+
+### Features
+
+* **alerts:** let the app deliver its own alerts through one address ([#146](https://github.com/JacobPEvans/splunk-homelab-alerts/issues/146)) ([bb81527](https://github.com/JacobPEvans/splunk-homelab-alerts/commit/bb8152717917a346e85ef03fbab301e4e783ec1a))
+
 ## [0.47.2](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.47.1...v0.47.2) (2026-12-27)
 
 
