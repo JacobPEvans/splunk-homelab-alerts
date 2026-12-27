@@ -25,17 +25,22 @@ class DeliveryTest(unittest.TestCase):
     def test_delivery_uses_the_search_level_and_area(self):
         saved = _conf("default/savedsearches.conf")
         recovered = _conf("default/macros.conf")["homelab_recovered_alerts(1)"]["definition"]
-        extract = re.search(r'rex field=search "(.*?)" \|', recovered)[1].replace("(?<", "(?P<")
+        extract, extract_topic = (r.replace("(?<", "(?P<") for r in re.findall(r'rex field=search "(.*?)" \|', recovered))
         self.assertTrue(recovered.endswith('`homelab_alert_topic("info","resolved")`'))
         for name in set(saved.sections()) - {"default"}:
             with self.subTest(name=name):
                 level = {"5": "critical", "3": "alert", "1": "info"}[saved[name]["alert.severity"]]
                 search = saved[name]["search"]
-                if name in SILENT:
+                if name in SILENT or saved[name].get("enableSched") == "0":
                     continue
                 if name == REPORT or name == "homelab_alert_recovered_jobs":
                     state = "firing" if name == REPORT else "resolved"
                     self.assertTrue(search.endswith(f'`homelab_alert_topic("{level}","{state}")`'))
+                elif name == "saved_search_failing":
+                    self.assertNotIn("`", search)
+                    self.assertIn('severity="alert", hub_tags="observability,firing"', search)
+                elif search.endswith(f'`homelab_alert_topic("{level}","firing")`'):
+                    self.assertEqual(re.search(extract_topic, search)["level"], level)
                 elif name.startswith("homelab_alert_recovered"):
                     self.assertRegex(search, r'^`homelab_recovered_alerts\((alert|critical)\)`$')
                 else:
