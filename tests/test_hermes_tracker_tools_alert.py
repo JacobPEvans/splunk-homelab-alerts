@@ -15,7 +15,7 @@ class HermesTrackerToolsAlertTest(unittest.TestCase):
             "latest(parked) AS parked, latest(_time) AS since BY host, server",
             'parked=1 AND since < relative_time(now(), "-10m")',
             "dispatch.earliest_time = -75m",
-            "alert.severity = 5",
+            "alert.severity = 3",
             "disabled = 0",
         ):
             self.assertIn(setting, body)

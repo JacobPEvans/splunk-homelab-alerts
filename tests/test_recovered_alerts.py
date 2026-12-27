@@ -63,19 +63,19 @@ class RecoveredAlertsReportTest(unittest.TestCase):
             )
 
     def test_each_report_reads_one_topic_on_its_own_off_the_hour_cadence(self):
-        topics = set()
         schedules = []
-        for body in self.bodies.values():
+        for name, body in self.bodies.items():
             call = re.fullmatch(
                 r"`homelab_recovered_alerts\((\w+)\)`", setting(body, "search")
             )
             self.assertIsNotNone(call, "search must be one call of the macro")
-            topics.add(call.group(1))
+            topic, severity = ("critical", "5") if name.endswith("_critical") else ("keystone", "3")
+            self.assertEqual(call.group(1), topic)
+            self.assertEqual(setting(body, "alert.severity"), severity)
 
             minutes = cron_minutes(setting(body, "cron_schedule").split()[0])
             self.assertFalse(minutes & {0, 15, 30, 45})
             schedules.append(minutes)
-        self.assertEqual(len(topics), 2)
         self.assertNotEqual(schedules[0], schedules[1])
 
     def test_the_macro_never_reads_its_own_reports(self):
