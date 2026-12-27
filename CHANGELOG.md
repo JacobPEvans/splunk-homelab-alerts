@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.47.1](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.47.0...v0.47.1) (2026-12-27)
+
+
+### Bug Fixes
+
+* **alerts:** keep smart home jobs out of the protected names ([#142](https://github.com/JacobPEvans/splunk-homelab-alerts/issues/142)) ([96f5bcd](https://github.com/JacobPEvans/splunk-homelab-alerts/commit/96f5bcdc0867813a6d4fc62bc99b713c9c966423))
+
 ## [0.47.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.46.1...v0.47.0) (2026-12-27)
 
 
