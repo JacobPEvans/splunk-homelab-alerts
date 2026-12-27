@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.51.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.50.0...v0.51.0) (2026-12-27)
+
+
+### Features
+
+* **alerts:** take in the secret store, router and Proxmox rules ([#152](https://github.com/JacobPEvans/splunk-homelab-alerts/issues/152)) ([5eb5429](https://github.com/JacobPEvans/splunk-homelab-alerts/commit/5eb54295bee0ffcb7ed1914829dee0eac2a07c5d))
+
 ## [0.50.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.49.0...v0.50.0) (2026-12-27)
 
 
