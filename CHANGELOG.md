@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.46.1](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.46.0...v0.46.1) (2026-12-27)
+
+
+### Bug Fixes
+
+* **alerts:** watch the pgBackRest clean-up units ([#138](https://github.com/JacobPEvans/splunk-homelab-alerts/issues/138)) ([5369b71](https://github.com/JacobPEvans/splunk-homelab-alerts/commit/5369b719e2a8ee3486e2907b7894a901bf62ce99))
+
 ## [0.46.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.45.0...v0.46.0) (2026-12-25)
 
 
