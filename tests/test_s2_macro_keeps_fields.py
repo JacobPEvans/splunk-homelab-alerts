@@ -28,10 +28,11 @@ class S2MacroKeepsResultFields(unittest.TestCase):
         self.assertIn("mvappend(job, template_workspace, workspace, jobs, 'case', check)", self.route)
         protected = re.search(r'"(\(\?i\)[^"]+)"\), "alert", "\$level\$"\)', self.route).group(1)
         for job in (
-            "nightly-backup", "restore", "rotation", "disk-health", "pool-full", "secret", "home-safety", "security"
+            "nightly-backup", "restore", "rotation", "disk-health", "smartctl", "pool-full", "secret", "home-safety", "security"
         ):
             self.assertRegex(job, protected)
-        self.assertNotRegex("deploy", protected)
+        for job in ("deploy", "smarthome-site", "smart-home-site"):
+            self.assertNotRegex(job, protected)
 
     def test_macro_quotes_every_argument(self):
         # Splunk removes the outer quotes of a macro argument, so an unquoted text breaks the search.
