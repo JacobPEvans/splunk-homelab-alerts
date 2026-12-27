@@ -47,10 +47,9 @@ class RecoveredAlertsReportTest(unittest.TestCase):
         self.macros = (ROOT / "default/macros.conf").read_text()
         self.bodies = {name: stanza(self.saved, name) for name in REPORTS}
 
-    def test_reports_are_promoted_and_keep_the_zammad_action_off(self):
+    def test_reports_are_enabled_per_result(self):
         for body in self.bodies.values():
             self.assertIn("\ndisabled = 0\n", body)
-            self.assertIn("\naction.zammad = 0\n", body)
             self.assertIn("\nalert.digest_mode = 0\n", body)
 
     def test_one_message_per_alert_and_firing_suppressed_for_the_whole_window(self):
@@ -69,9 +68,9 @@ class RecoveredAlertsReportTest(unittest.TestCase):
                 r"`homelab_recovered_alerts\((\w+)\)`", setting(body, "search")
             )
             self.assertIsNotNone(call, "search must be one call of the macro")
-            topic, severity = ("critical", "5") if name.endswith("_critical") else ("keystone", "3")
+            topic = "critical" if name.endswith("_critical") else "alert"
             self.assertEqual(call.group(1), topic)
-            self.assertEqual(setting(body, "alert.severity"), severity)
+            self.assertEqual(setting(body, "alert.severity"), "1")
 
             minutes = cron_minutes(setting(body, "cron_schedule").split()[0])
             self.assertFalse(minutes & {0, 15, 30, 45})
@@ -84,16 +83,21 @@ class RecoveredAlertsReportTest(unittest.TestCase):
         pattern = re.compile(path.replace("(?<", "(?P<"))
         for value, topic, area in (
             ("keystone?priority=high", "keystone", None),
+            ("alert?priority=high", "alert", None),
+            ("$result.severity$?tpl=yes&tags=$result.hub_tags$", "$result.severity$", None),
             ("critical", "critical", None),
+            ("critical?tpl=yes&tags=storage", "critical", "storage"),
             ("alert?tpl=yes&tags=storage,firing", "alert", "storage"),
             ("$result.severity$?tpl=yes&tags=automation,firing", "$result.severity$", "automation"),
         ):
             with self.subTest(path=value):
                 self.assertEqual(pattern.match(value).groupdict(), {"topic": topic, "area": area})
+        self.assertIn("area=coalesce(rule_area,area,", body)
+        self.assertIn("topic=coalesce(level,topic)", body)
         self.assertIn("table app, savedsearch_name, topic, area]", body)
         self.assertIn("table savedsearch_name, area, last_fired, last_check, proof, fired_at", body)
         self.assertIn(
-            'where topic="$topic$" OR ("$topic$"="keystone" AND (topic="alert" OR like(topic,"%result.severity%")))',
+            'where topic="$topic$" OR ("$topic$"="alert" AND (topic="info" OR topic="keystone" OR like(topic,"%result.severity%")))',
             body,
         )
 

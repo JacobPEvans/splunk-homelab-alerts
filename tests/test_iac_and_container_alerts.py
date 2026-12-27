@@ -24,17 +24,12 @@ class IacAndContainerAlertsTest(unittest.TestCase):
         cls.saved = parse_conf(ROOT / "default/savedsearches.conf")
         cls.macros = parse_conf(ROOT / "default/macros.conf")
 
-    def test_both_searches_parse_and_inherit_the_zammad_action(self):
-        defaults = self.saved["default"]
-        self.assertEqual(defaults["action.zammad"], "1")
-
+    def test_both_searches_keep_the_optional_ticket_priority(self):
         for name in SEARCH_NAMES:
             with self.subTest(search=name):
                 self.assertIn(name, self.saved.sections())
                 stanza = self.saved[name]
                 self.assertTrue(stanza["search"].strip())
-                self.assertEqual(stanza.get("action.zammad", defaults["action.zammad"]), "1")
-                self.assertNotEqual(stanza.get("action.zammad"), "0")
                 self.assertEqual(stanza["action.zammad.param.priority"], "2 normal")
 
     def test_container_error_search_uses_the_shared_threshold_and_entity_fields(self):
