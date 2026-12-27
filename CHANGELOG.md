@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.49.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.48.0...v0.49.0) (2026-12-27)
+
+
+### Features
+
+* **alerts:** take in the hardware, network, model and workstation rules ([#148](https://github.com/JacobPEvans/splunk-homelab-alerts/issues/148)) ([4e0e0e5](https://github.com/JacobPEvans/splunk-homelab-alerts/commit/4e0e0e5d24262b6a66f19738685dc40f8df3a998))
+
 ## [0.48.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.47.2...v0.48.0) (2026-12-27)
 
 
