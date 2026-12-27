@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.47.2](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.47.1...v0.47.2) (2026-12-27)
+
+
+### Bug Fixes
+
+* **alerts:** return the area of a recovered alert and repeat a finding once a day ([#144](https://github.com/JacobPEvans/splunk-homelab-alerts/issues/144)) ([cc7da8f](https://github.com/JacobPEvans/splunk-homelab-alerts/commit/cc7da8fd97f834f4d44733d81c73964538db71df))
+
 ## [0.47.1](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.47.0...v0.47.1) (2026-12-27)
 
 
