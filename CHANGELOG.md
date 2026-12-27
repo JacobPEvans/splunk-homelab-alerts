@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.50.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.49.0...v0.50.0) (2026-12-27)
+
+
+### Features
+
+* **alerts:** take in the setup, backup, agent and Mac health rules ([#150](https://github.com/JacobPEvans/splunk-homelab-alerts/issues/150)) ([97d09e5](https://github.com/JacobPEvans/splunk-homelab-alerts/commit/97d09e5bee83c6df863df803d85386bd12bd8cb1))
+
 ## [0.49.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.48.0...v0.49.0) (2026-12-27)
 
 
