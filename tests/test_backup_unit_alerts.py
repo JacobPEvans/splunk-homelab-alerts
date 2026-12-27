@@ -27,6 +27,7 @@ class BackupUnitAlertsTest(unittest.TestCase):
             "homebox-backup@",
             "pg-backup.service",
             "pgbackrest-backup@incr.service",
+            "pgbackrest-expire@incr.service",
             "postgres-standby.service",
             "pve-config-backup.service",
             "hindsight-bank-export.service",
@@ -43,6 +44,7 @@ class BackupUnitAlertsTest(unittest.TestCase):
             "nautobot-check@",
             "homebox-check@",
             "pgbackrest-backup@full.service",
+            "pgbackrest-expire@full.service",
             "hindsight-bank-dr-drill.service",
         ):
             with self.subTest(unit=unit):
