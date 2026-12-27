@@ -15,9 +15,10 @@ class RepeatFloorTest(unittest.TestCase):
         self.saved.read_string((ROOT / "default/savedsearches.conf").read_text())
 
     def test_detectors_running_more_than_once_a_day_suppress_repeats(self):
+        self.saved["default"]["action.webhook"] = "1"
         for name in self.saved.sections():
             stanza = self.saved[name]
-            if stanza.get("action.zammad") == "0":
+            if stanza.get("action.webhook") == "0":
                 continue
             minute, hour, *_ = stanza["cron_schedule"].split()
             if not (minute.isdigit() and hour.isdigit()):

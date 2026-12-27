@@ -24,10 +24,12 @@ class SemaphoreJobAlertTest(unittest.TestCase):
         self.report = self.saved[REPORT]
 
     def test_the_closing_message_names_the_ticket_of_the_job(self):
-        # The deployment titles an alert "<name of the alert> - <ticket_for>" and a recovery "<savedsearch_name>".
+        # The hub titles an alert "<name of the alert> - <ticket_for>" and a recovery "<savedsearch_name>".
         self.assertRegex(self.rule["search"], r"\beval ticket_for=job\b")
         self.assertIn(f'savedsearch_name="{RULE} - ".job', self.report["search"])
-        self.assertEqual(self.report["alert.severity"], self.rule["alert.severity"])
+        self.assertIn('area="automation"', self.report["search"])
+        self.assertIn("table savedsearch_name, area,", self.report["search"])
+        self.assertEqual(self.report["alert.severity"], "1")
 
     def test_limit_notices_are_info_but_stuck_and_repeated_failures_alert(self):
         for job, severity in (

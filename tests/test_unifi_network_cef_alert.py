@@ -31,7 +31,7 @@ class UnifiNetworkCefSilenceAlertTest(unittest.TestCase):
         )
 
         defaults = stanza(saved, "default")
-        self.assertIn("\naction.zammad = 1\n", defaults)
+        self.assertIn("\naction.zammad = 0\n", defaults)
         self.assertIn("\naction.zammad.param.correlation_key = $name$\n", defaults)
 
 

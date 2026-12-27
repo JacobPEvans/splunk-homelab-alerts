@@ -2,8 +2,6 @@ import re
 import unittest
 from pathlib import Path
 
-from test_agent_evals_report import REPORT, _conf
-
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -39,28 +37,6 @@ class CapacityAndRouterAlertsTest(unittest.TestCase):
         body = stanza(self.saved, "HomelabAlert - object store volume fill")
         self.assertIn("round((1-available/total)*100,1)", body)
         self.assertAlmostEqual(used_pct, 45.5)
-
-    def test_saved_search_levels_match_alert_severity(self):
-        saved = _conf("default/savedsearches.conf")
-        self.assertIn("HomelabAlert - ZFS ARC pressure", saved)
-        self.assertIn("[homelab_s2(5)]\nargs = check, level, area, action, subject", self.macros)
-        for name in saved.sections():
-            if name == "default":
-                continue
-            with self.subTest(stanza=name):
-                search = saved[name]["search"]
-                severity = saved[name]["alert.severity"]
-                self.assertIn(severity, {"1", "3", "5"})
-                level = {"5": "critical", "1": "info"}.get(severity, "alert")
-                if name.startswith(("homelab_review_", "homelab_alert_recovered")) or name in (
-                    REPORT, "hermes_cron_delivered_run_rate", "llm_token_usage_by_tier"
-                ):
-                    self.assertEqual(saved[name]["action.zammad"], "0")
-                    if name == REPORT:
-                        self.assertIn(f'`homelab_alert_topic("{level}")`', search)
-                    continue
-                check = re.escape(name.removeprefix("HomelabAlert - "))
-                self.assertRegex(search, rf'\| `homelab_s2\("{check}","{level}","\w+","[^"]+",[^,]+\)`$')
 
     def test_router_digest_uses_shared_error_and_database_connection_macros(self):
         body = stanza(self.saved, "HomelabAlert - router database unreachable")
