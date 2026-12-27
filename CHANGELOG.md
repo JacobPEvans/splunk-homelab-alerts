@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.47.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.46.1...v0.47.0) (2026-12-27)
+
+
+### Features
+
+* **alerts:** give every alert one of three levels ([#140](https://github.com/JacobPEvans/splunk-homelab-alerts/issues/140)) ([3b0e0df](https://github.com/JacobPEvans/splunk-homelab-alerts/commit/3b0e0df9b1284313646819db4f537d78408ce55c))
+
 ## [0.46.1](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.46.0...v0.46.1) (2026-12-27)
 
 
