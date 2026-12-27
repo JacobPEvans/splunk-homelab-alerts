@@ -2,6 +2,8 @@ import re
 import unittest
 from pathlib import Path
 
+from test_agent_evals_report import REPORT, _conf
+
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -25,6 +27,7 @@ class CapacityAndRouterAlertsTest(unittest.TestCase):
         self.assertIn('mountpoint="/srv/object-storage"', body)
         self.assertIn("fstype!=overlay", body)
         self.assertIn("where used_pct >= `homelab_object_store_fill_threshold_pct`", body)
+        self.assertIn("alert.severity = 3", body)
         self.assertIn("alert.suppress.fields = host,mountpoint", body)
 
     def test_object_store_fill_ratio_uses_the_filesystem_byte_values(self):
@@ -37,36 +40,27 @@ class CapacityAndRouterAlertsTest(unittest.TestCase):
         self.assertIn("round((1-available/total)*100,1)", body)
         self.assertAlmostEqual(used_pct, 45.5)
 
-    def test_alert_searches_end_with_the_shared_s2_macro(self):
-        alert_stanzas = [
-            body
-            for body in re.split(r"(?m)(?=^\[)", self.saved)
-            if re.search(r"(?m)^search = ", body)
-            and re.search(r"(?m)^alert\.severity = ", body)
-        ]
-        self.assertTrue(alert_stanzas)
-
-        for body in alert_stanzas:
-            search_lines = []
-            in_search = False
-            for line in body.splitlines():
-                if line.startswith("search = "):
-                    in_search = True
-                    search_lines.append(line)
-                elif in_search and line[:1].isspace():
-                    search_lines.append(line)
-                elif in_search:
-                    break
-
-            with self.subTest(stanza=body.splitlines()[0]):
-                self.assertTrue(search_lines)
-                self.assertRegex(search_lines[-1], r"\| `homelab_s2\(.*\)`$")
-
-        self.assertTrue(
-            any(body.startswith("[HomelabAlert - ") for body in alert_stanzas)
-        )
-
-        self.assertIn("[homelab_s2(5)]", self.macros)
+    def test_saved_search_levels_match_alert_severity(self):
+        saved = _conf("default/savedsearches.conf")
+        self.assertIn("HomelabAlert - ZFS ARC pressure", saved)
+        self.assertIn("[homelab_s2(5)]\nargs = check, level, area, action, subject", self.macros)
+        for name in saved.sections():
+            if name == "default":
+                continue
+            with self.subTest(stanza=name):
+                search = saved[name]["search"]
+                severity = saved[name]["alert.severity"]
+                self.assertIn(severity, {"1", "3", "5"})
+                level = {"5": "critical", "1": "info"}.get(severity, "alert")
+                if name.startswith(("homelab_review_", "homelab_alert_recovered")) or name in (
+                    REPORT, "hermes_cron_delivered_run_rate", "llm_token_usage_by_tier"
+                ):
+                    self.assertEqual(saved[name]["action.zammad"], "0")
+                    if name == REPORT:
+                        self.assertIn(f'`homelab_alert_topic("{level}")`', search)
+                    continue
+                check = re.escape(name.removeprefix("HomelabAlert - "))
+                self.assertRegex(search, rf'\| `homelab_s2\("{check}","{level}","\w+","[^"]+",[^,]+\)`$')
 
     def test_router_digest_uses_shared_error_and_database_connection_macros(self):
         body = stanza(self.saved, "HomelabAlert - router database unreachable")

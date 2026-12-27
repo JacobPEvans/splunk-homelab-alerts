@@ -15,10 +15,10 @@ class MacClusterLinkAlertTest(unittest.TestCase):
         start = self.saved.index(f"[HomelabAlert - {name}]\n")
         return self.saved[start : self.saved.index("\n[", start + 1)]
 
-    def test_one_loss_is_an_ordinary_alert_and_three_in_a_day_are_critical(self):
+    def test_one_loss_and_three_in_a_day_both_alert(self):
         for name, severity, window in (
-            ("Mac cluster link lost", "4", "-10m"),
-            ("Mac cluster link lost repeatedly", "5", "-24h"),
+            ("Mac cluster link lost", "3", "-10m"),
+            ("Mac cluster link lost repeatedly", "3", "-24h"),
         ):
             with self.subTest(name):
                 body = self.stanza(name)

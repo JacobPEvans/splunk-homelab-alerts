@@ -31,7 +31,9 @@ class AgentEvalsTest(unittest.TestCase):
     def test_the_report_leaves_its_delivery_to_the_deployment(self):
         report = self.searches[REPORT]
         self.assertEqual((report["action.zammad"], report["action.webhook"]), ("0", "0"))
-        self.assertTrue(report["search"].endswith("| table message"))
+        self.assertEqual(report["alert.severity"], "1")
+        self.assertNotIn("urldecode", report["search"])
+        self.assertTrue(report["search"].endswith("| table message, lines, severity, topic, tags"))
 
     def test_no_data_at_all_counts_as_silent(self):
         self.assertIn("stats count AS rows | where rows=0", self.scores)

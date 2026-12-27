@@ -10,13 +10,14 @@ class AgentAbilityAlertsTest(unittest.TestCase):
     def setUp(self):
         self.searches = _conf("default/savedsearches.conf")
 
-    def test_the_first_miss_opens_a_ticket_and_the_second_pages_on_the_same_ticket(self):
-        for name, rule, tier in ((FIRST, "where missed=1 ", "alert"), (SECOND, "where missed>=2 ", "critical")):
+    def test_the_first_miss_is_info_and_repeated_misses_alert_on_the_same_key(self):
+        for name, rule, severity in ((FIRST, "where missed=1 ", "1"), (SECOND, "where missed>=2 ", "3")):
             with self.subTest(name):
                 alert = self.searches[name]
                 self.assertTrue(alert["search"].startswith("`agent_slack_checks`"))
                 self.assertIn(rule, alert["search"])
-                self.assertIn(f'","{tier}","homelab-ops"', alert["search"])
+                self.assertEqual(alert["alert.severity"], severity)
+                self.assertIn('","ai",', alert["search"])
                 self.assertEqual(alert["action.zammad.param.correlation_key"],
                                  f"{FIRST} - $result.agent$ - $result.case$")
 

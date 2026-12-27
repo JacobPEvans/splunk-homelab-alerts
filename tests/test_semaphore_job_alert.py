@@ -27,6 +27,18 @@ class SemaphoreJobAlertTest(unittest.TestCase):
         # The deployment titles an alert "<name of the alert> - <ticket_for>" and a recovery "<savedsearch_name>".
         self.assertRegex(self.rule["search"], r"\beval ticket_for=job\b")
         self.assertIn(f'savedsearch_name="{RULE} - ".job', self.report["search"])
+        self.assertEqual(self.report["alert.severity"], self.rule["alert.severity"])
+
+    def test_limit_notices_are_info_but_stuck_and_repeated_failures_alert(self):
+        for job, severity in (
+            ("job cut by its limit", "1"),
+            ("jobs close to their limit", "1"),
+            ("job runs too long", "3"),
+            ("Semaphore job keeps failing", "3"),
+            ("launchd job keeps failing", "3"),
+        ):
+            with self.subTest(job=job):
+                self.assertEqual(self.saved[f"HomelabAlert - {job}"]["alert.severity"], severity)
 
     def test_both_judge_the_same_runs(self):
         for stanza in (self.rule, self.report):

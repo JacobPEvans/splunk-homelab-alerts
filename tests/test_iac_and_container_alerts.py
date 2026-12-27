@@ -56,8 +56,8 @@ class IacAndContainerAlertsTest(unittest.TestCase):
                 self.assertEqual(stanza["dispatch.earliest_time"], "-15m")
                 self.assertEqual(stanza["cron_schedule"], "*/5 * * * *")
                 self.assertEqual(stanza["disabled"], "0")
-                self.assertEqual(stanza["alert.severity"], "4")
-                self.assertIn(f'`homelab_s2("{name}","alert",', stanza["search"])
+                self.assertEqual(stanza["alert.severity"], "1" if name == "iac_run_failed" else "3")
+                self.assertIn(f'`homelab_s2("{name}",', stanza["search"])
                 self.assertEqual(stanza["alert.suppress"], "1")
                 self.assertEqual(stanza["alert.digest_mode"], "0")
 

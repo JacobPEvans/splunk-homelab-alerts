@@ -1,27 +1,41 @@
 import re
 import unittest
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-
-
-def _macro_definition(name):
-    text = (ROOT / "default" / "macros.conf").read_text()
-    stanza = re.search(r"^\[" + re.escape(name) + r"\]\n(.*?)(?=^\[|\Z)", text, re.S | re.M).group(1)
-    definition = re.search(r"^definition\s*=\s*(.*?)(?=^\w+\s*=|\Z)", stanza, re.S | re.M).group(1)
-    return definition.replace("\\\n", " ")
+from test_agent_evals_report import _conf
 
 
 class S2MacroKeepsResultFields(unittest.TestCase):
+    def setUp(self):
+        macros = _conf("default/macros.conf")
+        self.hub = macros["homelab_s2(5)"]["definition"]
+        self.route = macros["homelab_alert_topic(1)"]["definition"]
+
     def test_hub_fields_macro_never_drops_fields_actions_read(self):
-        definition = _macro_definition("homelab_s2(5)")
-        self.assertIn("eval ", definition)
-        self.assertNotRegex(definition, r"\|\s*(fields|table)\b")
+        self.assertIn("eval ", self.hub)
+        self.assertNotRegex(self.hub + self.route, r"\|\s*(fields|table)\b")
+        self.assertIn('owner="homelab-ops"', self.hub)
+        self.assertIn('tags=area.",firing"', self.hub)
+        self.assertNotIn("tier", self.hub)
+
+    def test_topic_defaults_to_keystone(self):
+        self.assertIn('`homelab_alert_topic("$level$")`', self.hub)
+        self.assertTrue(self.route.endswith(
+            'topic=case(severity="critical", "critical", severity="info", "status", true(), "keystone")'
+        ))
+
+    def test_only_info_is_promoted_for_protected_names(self):
+        self.assertIn('severity=if("$level$"="info" AND match(', self.route)
+        self.assertIn("mvappend(job, template_workspace, workspace, jobs, 'case', check)", self.route)
+        protected = re.search(r'"(\(\?i\)[^"]+)"\), "alert", "\$level\$"\)', self.route).group(1)
+        for job in (
+            "nightly-backup", "restore", "rotation", "disk-health", "pool-full", "secret", "home-safety", "security"
+        ):
+            self.assertRegex(job, protected)
+        self.assertNotRegex("deploy", protected)
 
     def test_macro_quotes_every_argument(self):
         # Splunk removes the outer quotes of a macro argument, so an unquoted text breaks the search.
-        definition = _macro_definition("homelab_s2(5)")
-        self.assertNotRegex(definition, r"""(?<!["'])\$(check|tier|owner|action|subject)\$""")
+        self.assertNotRegex(self.hub, r"""(?<!["'])\$(check|level|area|action|subject)\$""")
 
 
 if __name__ == "__main__":
