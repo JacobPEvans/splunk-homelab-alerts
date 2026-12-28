@@ -53,6 +53,8 @@ disabled = 0
   guest that is still without a backup.
 - `HomelabAlert - replication job fails`: lists for each node the replication
   jobs that failed three times in a row.
+- `HomelabAlert - copy job silent`: lists for each node the declared copy jobs
+  that sent no report for 26 hours.
 - `HomelabAlert - backup vzdump task stuck`: reports tasks without an end line
   after 4 hours at 10:30 UTC.
 - `HomelabAlert - backup vzdump guest stalled`: reports a guest whose vzdump
