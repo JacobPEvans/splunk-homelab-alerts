@@ -49,6 +49,15 @@ class DeliveryTest(unittest.TestCase):
                     area = re.search(call, search)[1]
                     self.assertEqual(re.search(extract, search).groups(), (level, area))
 
+    def test_every_summary_names_a_field_and_no_search_builds_a_link(self):
+        saved = _conf("default/savedsearches.conf")
+        for name in set(saved.sections()) - {"default"}:
+            with self.subTest(name=name):
+                search = saved[name]["search"]
+                self.assertNotRegex(search, r"https?://|results_link")
+                for value in re.findall(r'\bsummary=((?:[^,|"]|"[^"]*")*)', search):
+                    self.assertRegex(re.sub(r'"[^"]*"', "", value), r"[a-z_]{3,}")
+
     def test_webhook_allowlist_is_closed_by_default(self):
         webhook = _conf("default/alert_actions.conf")["webhook"]
         self.assertEqual(webhook["enable_allowlist"], "true")
