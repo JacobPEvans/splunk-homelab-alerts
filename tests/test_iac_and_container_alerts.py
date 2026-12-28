@@ -1,4 +1,5 @@
 import configparser
+import re
 import unittest
 from pathlib import Path
 
@@ -43,6 +44,21 @@ class IacAndContainerAlertsTest(unittest.TestCase):
         self.assertIn("`homelab_container_error_spike_threshold`", body)
         self.assertIn("stats count AS count by host, container", body)
         self.assertIn("table host, container, count", body)
+
+    def test_container_start_alert_reads_name_and_reason_from_dockers_line(self):
+        body = self.saved["HomelabAlert - container did not start"]["search"]
+        endpoint, reason = (
+            re.search(rf'rex "([^\n]*\(\?<{name}>.*)" \\?\n', body).group(1).replace('\\"', '"').replace("(?<", "(?P<")
+            for name in ("endpoint", "reason")
+        )
+        line = (
+            'level=error msg="failed to start container" container=0123456789abcdef error="failed to set up '
+            "container networking: driver failed programming external connectivity on endpoint web (fedcba98): "
+            'failed to start userland proxy for port mapping 0.0.0.0:80:192.0.2.3:80/tcp: timed out starting the proxy"'
+        )
+
+        self.assertEqual(re.search(endpoint, line)["endpoint"], "web")
+        self.assertEqual(re.search(reason, line)["reason"], "timed out starting the proxy")
 
     def test_both_searches_use_alert_five_minute_per_result_alerts(self):
         for name in SEARCH_NAMES:
