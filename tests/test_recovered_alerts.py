@@ -132,6 +132,18 @@ class RecoveredAlertsReportTest(unittest.TestCase):
         for name in names:
             self.assertRegex(name, pattern)
 
+    def test_a_silence_that_is_only_new_for_a_day_is_never_called_recovered(self):
+        body = stanza(self.macros, MACRO)
+
+        names = [
+            name
+            for name in re.findall(r"(?m)^\[([^\]]+)\]", self.saved)
+            if "`homelab_new_silence(" in stanza(self.saved, name)
+        ]
+        self.assertTrue(names)
+        for name in names:
+            self.assertIn(f'savedsearch_name!="{name}"', body)
+
     def test_a_quiet_day_never_closes_an_event_a_person_has_to_look_at(self):
         body = stanza(self.macros, MACRO)
 
