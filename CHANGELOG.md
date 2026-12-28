@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.55.1](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.55.0...v0.55.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* sort all rows before a search cuts its list ([#163](https://github.com/JacobPEvans/splunk-homelab-alerts/issues/163)) ([19ee6e8](https://github.com/JacobPEvans/splunk-homelab-alerts/commit/19ee6e839bc3b50e363355a864ff716074e72877))
+
 ## [0.55.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.54.0...v0.55.0) (2026-12-28)
 
 
