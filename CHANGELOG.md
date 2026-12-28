@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.53.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.52.0...v0.53.0) (2026-12-28)
+
+
+### Features
+
+* **alerts:** name the subject and its number in every summary ([#157](https://github.com/JacobPEvans/splunk-homelab-alerts/issues/157)) ([266e16e](https://github.com/JacobPEvans/splunk-homelab-alerts/commit/266e16e1410f894d727307dba6b26863cdfadd59))
+
 ## [0.52.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.51.0...v0.52.0) (2026-12-28)
 
 
