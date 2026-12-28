@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.55.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.54.0...v0.55.0) (2026-12-28)
+
+
+### Features
+
+* report a container that Docker could not start ([#161](https://github.com/JacobPEvans/splunk-homelab-alerts/issues/161)) ([8833d90](https://github.com/JacobPEvans/splunk-homelab-alerts/commit/8833d90e382de49ae29d9c518e35fbc7c140d100))
+
 ## [0.54.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.53.0...v0.54.0) (2026-12-28)
 
 
