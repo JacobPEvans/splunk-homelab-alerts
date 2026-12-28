@@ -5,13 +5,8 @@ defaults every homelab detector inherits.
 
 ## Why a `[default]` stanza and not a stanza-name prefix
 
-`savedsearches.conf` has **no prefix-based stanza inheritance**. A stanza named
-`[HomelabAlert - foo]` inherits nothing from a `[HomelabAlert]` stanza.
-`[default]` is the only inheritance mechanism the file offers, and it reaches
-only the app that declares it. The comment at the top of
-`default/savedsearches.conf` holds the measurements.
-
-The prefix only groups alerts and names their tickets.
+In `savedsearches.conf` only `[default]` is inherited, and only inside its app: a
+stanza name prefix such as `HomelabAlert -` groups alerts and names their tickets.
 
 ## Installation
 
@@ -98,6 +93,9 @@ key in the stanza; the stanza wins.
 - `index_gap_detector`: one message when an index receives nothing for longer
   than its limit in `lookups/homelab_index_limits.csv`, or for a day when it has
   no row there. A row with an `exempt_reason` is left out.
+- `feed_gap_detector`: one message an hour at most when steady feeds (index and
+  sourcetype) receive nothing for six hours, while the rest of their index still
+  reports.
 - `os_silence_detector` and `hardware_silence_detector`: one message when a
   system stays silent for longer than three times its usual pause.
 - `silent_sources_weekly`: every Monday, all indexes and systems that sent
