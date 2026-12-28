@@ -35,6 +35,13 @@ class S2MacroKeepsResultFields(unittest.TestCase):
         for job in ("deploy", "smarthome-site", "smart-home-site"):
             self.assertNotRegex(job, protected)
 
+        # The five latency searches measure speed; the secret store itself still answers.
+        speed = {"openbao_request_latency_tail", "openbao_raft_commit_latency", "openbao_follower_heartbeat_lag",
+                 "openbao_leader_io_wait", "openbao_voter_io_wait"}
+        saved = _conf("default/savedsearches.conf")
+        info = {n for n in saved.sections() if saved[n].get("alert.severity") == "1" and re.search(protected, n)}
+        self.assertEqual(info, speed)
+
     def test_macro_quotes_every_argument(self):
         # Splunk removes the outer quotes of a macro argument, so an unquoted text breaks the search.
         self.assertNotRegex(self.hub, r"""(?<!["'])\$(check|level|area|action|subject)\$""")
