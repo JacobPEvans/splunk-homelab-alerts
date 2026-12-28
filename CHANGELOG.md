@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.52.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.51.0...v0.52.0) (2026-12-28)
+
+
+### Features
+
+* **alerts:** report each silent index and system once, and list the rest weekly ([#154](https://github.com/JacobPEvans/splunk-homelab-alerts/issues/154)) ([b725ec8](https://github.com/JacobPEvans/splunk-homelab-alerts/commit/b725ec86025faeb548b95ddbca09d8acdc586b1c))
+
 ## [0.51.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.50.0...v0.51.0) (2026-12-27)
 
 
