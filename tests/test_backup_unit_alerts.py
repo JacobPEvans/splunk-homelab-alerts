@@ -81,5 +81,14 @@ class BackupUnitAlertsTest(unittest.TestCase):
         self.assertIn("\ndisabled = 0\n", body)
         self.assertNotIn("36*60", body)
 
+    def test_copy_job_silence_compares_the_declared_list_with_the_reports(self):
+        body = stanza(self.saved, "HomelabAlert - copy job silent")
+
+        self.assertIn('"declared="', body)
+        self.assertIn("last_declared=newest", body)
+        self.assertIn('coalesce(last_report, 0)<relative_time(now(), "-26h")', body)
+        self.assertIn("\ndisabled = 0\n", body)
+
+
 if __name__ == "__main__":
     unittest.main()
