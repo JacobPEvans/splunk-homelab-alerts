@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.56.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.55.1...v0.56.0) (2026-12-28)
+
+
+### Features
+
+* alert when a steady log feed falls silent ([#165](https://github.com/JacobPEvans/splunk-homelab-alerts/issues/165)) ([fe902a9](https://github.com/JacobPEvans/splunk-homelab-alerts/commit/fe902a94a320fbe300a8d3ace2db5dedb2463cbf))
+
 ## [0.55.1](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.55.0...v0.55.1) (2026-12-28)
 
 
