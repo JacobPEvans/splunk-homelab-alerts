@@ -11,19 +11,12 @@ defaults every homelab detector inherits.
 only the app that declares it. The comment at the top of
 `default/savedsearches.conf` holds the measurements.
 
-So the `HomelabAlert` prefix is organizational, not mechanical. It groups
-alerts in the UI, and because the stanza name is the Zammad ticket title, it
-namespaces Splunk's incidents away from the ones Hermes opens.
+The prefix only groups alerts and names their tickets.
 
 ## Installation
 
-No new mechanism: tar the app, publish it to the `splunk-addons` bucket, and
-add one line to `roles/splunk_docker/vars/addons.yml` in `ansible-splunk` — the
-same path the Slack add-on already uses.
-
-```sh
-tar -cf splunk-homelab-alerts.tar splunk-homelab-alerts
-```
+Each GitHub release carries the packaged app. The deployment pins one version
+and unpacks it over the installed one, which keeps `local/`.
 
 The `svc-splunk` Zammad token is provisioned separately by
 `ansible-proxmox-apps` (`roles/zammad`) and delivered to Splunk's
@@ -97,6 +90,17 @@ key in the stanza; the stanza wins.
   percent of its time limit.
 - `lookups/homelab_job_time_limits.csv`: the jobs with a higher limit of their
   own. Each line names the task that tracks making the job faster.
+
+## Silence alerts
+
+- `index_gap_detector`: one message when an index receives nothing for longer
+  than its limit in `lookups/homelab_index_limits.csv`, or for a day when it has
+  no row there. A row with an `exempt_reason` is left out.
+- `os_silence_detector` and `hardware_silence_detector`: one message when a
+  system stays silent for longer than three times its usual pause.
+- `silent_sources_weekly`: every Monday, all indexes and systems that sent
+  nothing for a day, and what is left out on purpose. The systems come from
+  `pve_os_emitters.csv`, which the deployment writes into `lookups/`.
 
 ## Mac alerts
 
@@ -242,13 +246,9 @@ bin/zammad.py                        the handler (stdlib only)
 metadata/default.meta                exports the action to system scope
 ```
 
-`metadata/default.meta` is load-bearing. The action is defined here but enabled
-from another app's `savedsearches.conf` (`ansible-splunk`'s `homelab_alerts`),
-and cross-app use requires `export = system` — without it `action.zammad = 1`
-over there resolves to nothing and the alert fires with no incident.
-
-The `homelab_os_log_indexes` macro is also exported to system scope for the
-OS silence detector in `ansible-splunk`.
+`metadata/default.meta` must keep `export = system`: searches of other apps use
+the action and the macro `homelab_os_log_indexes`, and without the export they
+resolve to nothing.
 
 ## Tests
 
@@ -258,11 +258,6 @@ python3 -m unittest discover -s tests -p 'test_*.py'
 ```
 
 Covers the alert-action contract and the shared OS log index macro. No network.
-
-## Contributing
-
-Conventional-commit subjects. Keep the handler thin — logic that is not part of
-the Splunk alert-action contract belongs in a saved search, not in `bin/`.
 
 ## License
 

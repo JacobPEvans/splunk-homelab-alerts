@@ -1,0 +1,47 @@
+index,threshold_minutes,exempt_reason
+agent_evals,1440,
+agentgateway,1440,
+ai,1440,no regular sender
+ai_usage,1440,
+ansible,1440,
+claude,60,
+clickhouse,1440,no regular sender
+codex,720,
+cribl_internal,1440,
+dify,1440,
+dns,30,
+docling,1440,
+firewall,60,
+gemini,720,
+github_actions,1440,
+hardware,60,
+hermes,120,
+hindsight,1440,
+honeypot,1440,
+host_metrics,1440,metric index
+langflow,1440,
+langfuse,1440,
+langgraph,1440,
+llm,1440,
+llm_metrics,1440,metric index
+llm_pricefeed,2160,
+mac_perf,1440,
+netflow,15,
+netmon_metrics,1440,metric index
+network,1440,
+openai,1440,
+openbao_audit,90,
+openrouter,1440,
+os,30,
+os_ai,1440,
+os_metrics,1440,metric index
+os_proxmox,1440,
+otel_traces,30,
+phoenix,1440,
+proxy,30,
+qdrant,1440,
+semaphore,1440,
+unifi,15,
+unifi_metrics,1440,metric index
+vscode,1440,
+workstation,1440,
