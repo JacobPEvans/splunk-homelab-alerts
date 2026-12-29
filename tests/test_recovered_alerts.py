@@ -97,7 +97,7 @@ class RecoveredAlertsReportTest(unittest.TestCase):
         self.assertIn("table app, savedsearch_name, topic, area]", body)
         self.assertIn("table savedsearch_name, area, last_fired, last_check, proof, fired_at", body)
         self.assertIn(
-            'where topic="$topic$" OR ("$topic$"="alert" AND (topic="info" OR topic="keystone" OR like(topic,"%result.severity%")))',
+            'where topic="$topic$" OR ("$topic$"="alert" AND (topic="info" OR topic="observability" OR topic="keystone" OR like(topic,"%result.severity%")))',
             body,
         )
 
