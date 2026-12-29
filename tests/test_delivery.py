@@ -31,6 +31,9 @@ class DeliveryTest(unittest.TestCase):
             with self.subTest(name=name):
                 level = {"5": "critical", "3": "alert", "1": "info"}[saved[name]["alert.severity"]]
                 search = saved[name]["search"]
+                # Kept as a ticket, posted to the info channel.
+                if level == "alert" and re.search(r'`homelab_(s2\("[^"]+",|alert_topic\()"observability",', search):
+                    level = "observability"
                 if name in SILENT or saved[name].get("enableSched") == "0":
                     continue
                 if name == REPORT or name == "homelab_alert_recovered_jobs":

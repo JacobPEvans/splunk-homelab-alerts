@@ -24,8 +24,8 @@ class S2MacroKeepsResultFields(unittest.TestCase):
         self.assertTrue(self.hub.endswith('`homelab_alert_topic("$level$","firing")`'))
         self.assertIn('hub_tags=area.",$state$"', self.route)
 
-    def test_only_info_is_promoted_for_protected_names(self):
-        self.assertIn('severity=if("$level$"="info" AND "$state$"="firing" AND match(', self.route)
+    def test_info_and_observability_are_promoted_for_protected_names(self):
+        self.assertIn('severity=if(in("$level$", "info", "observability") AND "$state$"="firing" AND match(', self.route)
         self.assertIn("mvappend(job, template_workspace, workspace, jobs, 'case', check)", self.route)
         protected = re.search(r'"(\(\?i\)[^"]+)"\), "alert", "\$level\$"\)', self.route).group(1)
         for job in (
