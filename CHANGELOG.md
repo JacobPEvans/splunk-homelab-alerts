@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.57.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.56.0...v0.57.0) (2026-12-29)
+
+
+### Features
+
+* **alerts:** send fewer messages that need no action ([#167](https://github.com/JacobPEvans/splunk-homelab-alerts/issues/167)) ([ebf3489](https://github.com/JacobPEvans/splunk-homelab-alerts/commit/ebf34897f8e3c934ee1fc52d34daedb65240c700))
+
 ## [0.56.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.55.1...v0.56.0) (2026-12-28)
 
 
