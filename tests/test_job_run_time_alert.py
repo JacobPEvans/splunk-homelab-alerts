@@ -1,31 +1,20 @@
-import csv
 import re
 import unittest
 from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-NAME = "HomelabAlert - job runs too long"
-LIMITS = "homelab_job_time_limits.csv"
 
 
 class JobRunTimeAlertTest(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
+    def test_ten_minutes_is_a_standard_alert_and_thirty_a_critical_one(self):
         text = (ROOT / "default/savedsearches.conf").read_text()
-        cls.body = text.split(f"[{NAME}]\n", 1)[1].split("\n[", 1)[0]
-
-    def test_every_own_limit_is_above_the_general_one_and_has_a_task(self):
-        self.assertIn(f"lookup {LIMITS} system job OUTPUT limit_minutes", self.body)
-        with (ROOT / "lookups" / LIMITS).open() as lines:
-            rows = list(csv.DictReader(lines))
-        self.assertTrue(rows)
-        self.assertEqual(len(rows), len({(row["system"], row["job"]) for row in rows}))
-        for row in rows:
-            with self.subTest(job=row["job"]):
-                self.assertIn(f'"{row["system"]}"', self.body)
-                self.assertGreater(int(row["limit_minutes"]), 30)
-                self.assertGreater(int(row["task"]), 0)
+        for name, minutes, level in (("job runs over 10 minutes", 10, "alert"), ("job runs too long", 30, "critical")):
+            with self.subTest(name=name):
+                body = text.split(f"[HomelabAlert - {name}]\n", 1)[1].split("\n[", 1)[0]
+                self.assertIn("search = `homelab_recent_job_runs`", body)
+                self.assertRegex(body, rf"\| where minutes>{minutes}\b")
+                self.assertIn(f'homelab_s2("{name}","{level}"', body)
 
 
 class JobCutAlertTest(unittest.TestCase):

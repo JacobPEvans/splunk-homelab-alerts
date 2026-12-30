@@ -35,7 +35,8 @@ class SemaphoreJobAlertTest(unittest.TestCase):
         for job, severity in (
             ("job cut by its limit", "1"),
             ("jobs close to their limit", "1"),
-            ("job runs too long", "3"),
+            ("job runs over 10 minutes", "3"),
+            ("job runs too long", "5"),
             ("Semaphore job keeps failing", "3"),
             ("launchd job keeps failing", "3"),
         ):

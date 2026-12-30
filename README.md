@@ -74,10 +74,10 @@ wins.
 
 ## Job run times
 
-- `HomelabAlert - job runs too long`: one critical alert per job name and day
-  when a Semaphore, Terrakube, Hatchet or Hermes job runs longer than 30
-  minutes, or longer than three times its median of 14 days plus 20 minutes. It
-  also covers jobs that still run. Checks every 5 minutes.
+- `HomelabAlert - job runs over 10 minutes`: a standard alert for one single
+  Semaphore or Terrakube run over 10 minutes, without its time in the queue.
+- `HomelabAlert - job runs too long`: a critical alert over 30 minutes, also for
+  Hatchet and Hermes jobs. Both: once per job and day, checked every 5 minutes.
 - `HomelabAlert - job cut by its limit`: one alert per job and day when a time
   limit ended a GitHub, Semaphore or Terrakube job. Checks every 15 minutes.
 - `HomelabAlert - Semaphore job keeps failing`: hourly, one ticket per job whose
@@ -85,8 +85,6 @@ wins.
 - `HomelabAlert - jobs close to their limit`: one post a day that names every
   GitHub and Semaphore job whose slowest good run of the day used more than 80
   percent of its time limit.
-- `lookups/homelab_job_time_limits.csv`: the jobs with a higher limit of their
-  own. Each line names the task that tracks making the job faster.
 
 ## Silence alerts
 
