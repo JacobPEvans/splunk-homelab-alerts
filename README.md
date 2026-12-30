@@ -90,6 +90,8 @@ key in the stanza; the stanza wins.
 
 ## Silence alerts
 
+- `HomelabAlert - firewall log silent`: reports an active Proxmox node with no
+  firewall policy log in the last hour. Checks every 15 minutes.
 - `index_gap_detector`: one message when an index receives nothing for longer
   than its limit in `lookups/homelab_index_limits.csv`, or for a day when it has
   no row there. A row with an `exempt_reason` is left out.
