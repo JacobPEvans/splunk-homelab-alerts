@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.59.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.58.0...v0.59.0) (2026-12-30)
+
+
+### Features
+
+* **alerts:** alert on every single job run over 10 minutes ([#171](https://github.com/JacobPEvans/splunk-homelab-alerts/issues/171)) ([98d3882](https://github.com/JacobPEvans/splunk-homelab-alerts/commit/98d3882a3a294096cc6b2af8de49265b8583f95a))
+
 ## [0.58.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.57.0...v0.58.0) (2026-12-30)
 
 
