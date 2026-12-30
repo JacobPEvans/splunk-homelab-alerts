@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.61.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.60.0...v0.61.0) (2026-12-30)
+
+
+### Features
+
+* **alerts:** alert on changed Splunk rights and on searches for audit records ([#178](https://github.com/JacobPEvans/splunk-homelab-alerts/issues/178)) ([abab27c](https://github.com/JacobPEvans/splunk-homelab-alerts/commit/abab27cbb499fc9d9ed4386dd2440bb1c43a90c1))
+* **alerts:** alert when a service restarts in a loop ([#179](https://github.com/JacobPEvans/splunk-homelab-alerts/issues/179)) ([22a6c8f](https://github.com/JacobPEvans/splunk-homelab-alerts/commit/22a6c8f9b8661468ffda9de3b4ff04917ea1b4d0))
+
 ## [0.60.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.59.1...v0.60.0) (2026-12-30)
 
 
