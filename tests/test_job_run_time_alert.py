@@ -15,6 +15,7 @@ class JobRunTimeAlertTest(unittest.TestCase):
                 self.assertIn("search = `homelab_recent_job_runs`", body)
                 self.assertRegex(body, rf"\| where minutes>{minutes}\b")
                 self.assertIn(f'homelab_s2("{name}","{level}"', body)
+                self.assertIn('| eval ticket_for=system.", ".job', body, "each job needs a ticket of its own")
 
 
 class JobCutAlertTest(unittest.TestCase):
