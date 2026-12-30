@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.59.1](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.59.0...v0.59.1) (2026-12-30)
+
+
+### Bug Fixes
+
+* **alerts:** give each slow job a ticket of its own ([#173](https://github.com/JacobPEvans/splunk-homelab-alerts/issues/173)) ([c1aef87](https://github.com/JacobPEvans/splunk-homelab-alerts/commit/c1aef87a44057824de3a57e752c1797f70a12c18))
+
 ## [0.59.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.58.0...v0.59.0) (2026-12-30)
 
 
