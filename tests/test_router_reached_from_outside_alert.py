@@ -22,10 +22,10 @@ class RouterReachedFromOutsideAlertTest(unittest.TestCase):
             (vpn, "Example Phone", True),
             (login.format("2001:db8::7"), "Example Admin", True),
             (login.format("203.0.113.7"), "Example Admin", True),
-            (login.format("172.32.0.1"), "Example Admin", True),
-            (login.format("172.31.0.1"), "Example Admin", False),
-            (login.format("192.168.0.7"), "Example Admin", False),
-            (login.format("10.0.0.7"), "Example Admin", False),
+            (login.format("172.32.x.x"), "Example Admin", True),
+            (login.format("172.31.x.x"), "Example Admin", False),
+            (login.format("192.168.x.x"), "Example Admin", False),
+            (login.format("10.x.x.x"), "Example Admin", False),
         ):
             with self.subTest(event):
                 found = fields.search(CEF + event)
