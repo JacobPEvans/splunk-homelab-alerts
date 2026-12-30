@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.58.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.57.0...v0.58.0) (2026-12-30)
+
+
+### Features
+
+* alert when a node sends no firewall log ([#169](https://github.com/JacobPEvans/splunk-homelab-alerts/issues/169)) ([2c2a185](https://github.com/JacobPEvans/splunk-homelab-alerts/commit/2c2a1855b421ead2fbe1bb70448f3ed35e4e4455))
+
 ## [0.57.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.56.0...v0.57.0) (2026-12-29)
 
 
