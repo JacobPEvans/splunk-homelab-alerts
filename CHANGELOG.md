@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.60.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.59.1...v0.60.0) (2026-12-30)
+
+
+### Features
+
+* **alerts:** alert when the router is reached from outside ([#176](https://github.com/JacobPEvans/splunk-homelab-alerts/issues/176)) ([f91195c](https://github.com/JacobPEvans/splunk-homelab-alerts/commit/f91195c998f7c879908e1c6a4a92afd40afb6e6a))
+
 ## [0.59.1](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.59.0...v0.59.1) (2026-12-30)
 
 
