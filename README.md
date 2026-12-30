@@ -69,8 +69,8 @@ head's configured time zone, which must be UTC. See [Splunk's alert scheduling
 docs](https://help.splunk.com/en/splunk-enterprise/alert-and-respond/alerting-manual/10.2/create-alerts/use-cron-expressions-for-alert-scheduling).
 
 Everything else — the Zammad action, group, priority, correlation key,
-`allow_skew` — comes from `[default]`. Override any of them by setting the same
-key in the stanza; the stanza wins.
+`allow_skew` — comes from `[default]`. The same key in a stanza
+wins.
 
 ## Job run times
 
@@ -90,6 +90,8 @@ key in the stanza; the stanza wins.
 
 ## Silence alerts
 
+- `HomelabAlert - firewall log silent`: reports an active Proxmox node with no
+  firewall policy log in the last hour. Checks every 15 minutes.
 - `index_gap_detector`: one message when an index receives nothing for longer
   than its limit in `lookups/homelab_index_limits.csv`, or for a day when it has
   no row there. A row with an `exempt_reason` is left out.
@@ -147,9 +149,8 @@ overrides it when the detector is intentionally enabled.
 
 The `llm_token_usage_by_tier` saved search is an informational report. It groups
 daily input, output, and cached-input token totals by registry tier, billing
-class, model, and provider. It overrides the app defaults with scheduling and
-the Zammad action disabled, so it can be opened manually without dispatching an
-alert.
+class, model, and provider. It has no schedule
+and no Zammad action.
 
 ## Hermes reports
 
