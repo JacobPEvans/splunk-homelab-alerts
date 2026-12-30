@@ -15,9 +15,20 @@ class SplunkRightsAlertsTest(unittest.TestCase):
         body = stanza("HomelabAlert - audit index searched by another login")
         names_audit = re.compile(re.search(r'regex query="(.+)" \\', body)[1])
 
-        for query in ("search index=_audit user=x", "search index = openbao_audit", "| tstats count where index IN (os, _audit)"):
-            self.assertRegex(query, names_audit)
-        for query in ("search index=os _audit", "search index=firewall | search index_audit=1", "search index=os_audit_x"):
+        for query in (
+            "index=_audit user=x",
+            "index = openbao_audit",
+            'index="genai_audit"',
+            "index=_configtracker",
+            "index=_*",
+            "index=*audit*",
+            "index=openbao*",
+            "where index IN (os, _audit)",
+            "where index IN (*audit)",
+        ):
+            with self.subTest(query=query):
+                self.assertRegex(query, names_audit)
+        for query in ("index=*", "index=os _audit", "index=openbao", "index=_internal", "index=os | search index_audit=1"):
             with self.subTest(query=query):
                 self.assertNotRegex(query, names_audit)
 
