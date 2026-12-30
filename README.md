@@ -130,6 +130,11 @@ wins.
   asked for by address and refused, with severity 3. Names that were refused
   are left out.
 
+## Router alerts
+
+- `HomelabAlert - router reached from outside`: reports each Teleport VPN device
+  and each administrator from a public address, with severity 3.
+
 ## Local agent alerts
 
 - `HomelabAlert - local agent privacy violation`: reports privacy violation
