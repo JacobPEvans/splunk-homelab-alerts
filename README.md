@@ -146,9 +146,11 @@ wins.
   task that stopped with no executor, or an executor that failed more than half
   of at least four attempts.
 
-Detectors live in `ansible-splunk`'s `homelab_alerts` app today. They migrate
-here one at a time. The app default disables searches; a detector stanza
-overrides it when the detector is intentionally enabled.
+## Claude session alerts
+
+- `HomelabAlert - Claude session start over the limit`: new sessions start with
+  over 85,000 tokens on average, every 4 hours.
+- `HomelabAlert - Claude session start over the goal`: over 50,000, once a day.
 
 The `llm_token_usage_by_tier` saved search is an informational report. It groups
 daily input, output, and cached-input token totals by registry tier, billing
