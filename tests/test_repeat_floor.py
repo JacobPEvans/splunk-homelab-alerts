@@ -1,4 +1,4 @@
-"""Every detector reports the same finding at most once a day."""
+"""Every detector but one reports the same finding at most once a day."""
 
 import configparser
 import unittest
@@ -7,6 +7,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MINUTES = {"m": 1, "h": 60, "d": 1440}
+# It reminds every 4 hours until somebody lowers the number.
+REMINDER = "HomelabAlert - Claude session start over the limit"
 
 
 class RepeatFloorTest(unittest.TestCase):
@@ -18,7 +20,7 @@ class RepeatFloorTest(unittest.TestCase):
         self.saved["default"]["action.webhook"] = "1"
         for name in self.saved.sections():
             stanza = self.saved[name]
-            if stanza.get("action.webhook") == "0" or stanza["enableSched"] == "0":
+            if stanza.get("action.webhook") == "0" or stanza["enableSched"] == "0" or name == REMINDER:
                 continue
             minute, hour, *_ = stanza["cron_schedule"].split()
             if not (minute.isdigit() and hour.isdigit()):
