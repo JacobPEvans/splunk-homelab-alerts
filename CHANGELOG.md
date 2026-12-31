@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.62.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.61.0...v0.62.0) (2026-12-31)
+
+
+### Features
+
+* **alerts:** report how many tokens a new Claude session starts with ([#181](https://github.com/JacobPEvans/splunk-homelab-alerts/issues/181)) ([724cb67](https://github.com/JacobPEvans/splunk-homelab-alerts/commit/724cb671a08a6f87d622b45f0f54ba1621d18c31))
+
 ## [0.61.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.60.0...v0.61.0) (2026-12-30)
 
 
