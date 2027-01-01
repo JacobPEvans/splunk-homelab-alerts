@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.62.2](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.62.1...v0.62.2) (2027-01-01)
+
+
+### Bug Fixes
+
+* **alerts:** name the silent indexes and systems in the weekly message ([#185](https://github.com/JacobPEvans/splunk-homelab-alerts/issues/185)) ([e1ab2d8](https://github.com/JacobPEvans/splunk-homelab-alerts/commit/e1ab2d898826e99a5e4686450094ffd8bee8d451))
+
 ## [0.62.1](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.62.0...v0.62.1) (2027-01-01)
 
 
