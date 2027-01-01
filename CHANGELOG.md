@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.62.1](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.62.0...v0.62.1) (2027-01-01)
+
+
+### Bug Fixes
+
+* **app:** show the released version in app.conf ([#183](https://github.com/JacobPEvans/splunk-homelab-alerts/issues/183)) ([c5d8c7d](https://github.com/JacobPEvans/splunk-homelab-alerts/commit/c5d8c7d0ecfedc368391c48c64296ca92801f5af))
+
 ## [0.62.0](https://github.com/JacobPEvans/splunk-homelab-alerts/compare/v0.61.0...v0.62.0) (2026-12-31)
 
 
